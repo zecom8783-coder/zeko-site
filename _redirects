@@ -1,0 +1,14 @@
+# old GitHub Pages paths -> new locations (forced so they beat the stub files)
+/scanpro-ai/*  /docmaster-ai/:splat  301!
+/ledgro-k7q2m/*  /apps/:splat  301!
+/hr-platform/*  /apps/:splat  301!
+/ci-d90a19c7/*  /apps/:splat  301!
+/cyber-masr/*  /apps/cybermasr/:splat  301!
+/apps/fashion-wear/*  /apps/:splat  301!
+
+# builds that are not in any archive yet: send the click to the app page instead of a 404
+/apps/andiamo/download/*  /apps/andiamo/  302!
+/apps/bonjour/download/*  /apps/bonjour/  302!
+/apps/weg/download/*  /apps/weg/  302!
+/muse-pro-f5ecbd36/download/MUSE-PRO.apk  /apps/muse/  302!
+/tr-d6903d5050b0-dl/*  /apps/translate/  302!

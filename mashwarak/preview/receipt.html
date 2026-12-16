@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<link rel="canonical" href="https://zeko-apps.onrender.com/mashwarak/preview/receipt.html">
+<meta name="description" content="&#x27; + T.foot + &#x27; ENG/ MOHAMED MAGED · OWNER &amp; DEVELOPER &#x27; + T.saved + &#x27;">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مشوارك — إيصال مشوار · Mashwarak receipt</title>
+<meta name="theme-color" content="#0a1020">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
+<style>
+:root{--bg:#0a1020;--panel:#101d2f;--line:#24374f;--text:#eaf3fb;--muted:#8ba3bd;--accent:#22d3a6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Cairo,system-ui,sans-serif;font-size:14px;line-height:1.7}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.mm{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:15px;
+  color:var(--accent);background:linear-gradient(150deg,#12302f,#0f1c2e);border:1px solid #1f6f5e}
+.bar h1{margin:0;font-size:19px;font-weight:900}
+.bar .sub{margin:0;font-size:11px;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.rc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px dashed #2b4257;padding-bottom:12px;margin-bottom:12px}
+.rc-head b{font-size:15px}
+.rc-head small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.rc-code{font-family:ui-monospace,monospace;font-size:12px;color:var(--accent);font-weight:800}
+.row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:12.5px}
+.row span{color:var(--muted)}
+.row b{font-weight:800;text-align:left}
+.route{padding:10px 12px;border-radius:14px;background:#0e1a2b;border:1px solid #1c2c40;margin:6px 0 12px;font-size:13px}
+.route div{display:flex;gap:8px;align-items:flex-start;padding:3px 0}
+.route i{font-style:normal;color:var(--accent)}
+.total{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:12px;border-top:1px solid #24374f}
+.total b{font-size:22px;font-weight:900}
+.tiny{font-size:10.5px;color:var(--muted);line-height:1.9}
+.btn{display:block;width:100%;padding:13px;border-radius:14px;border:0;font-family:inherit;font-size:13px;font-weight:900;
+  background:var(--accent);color:#08121f;cursor:pointer;margin-top:10px;text-align:center;text-decoration:none}
+.btn.ghost{background:#122132;color:var(--text);border:1px solid #26405a}
+.foot{text-align:center;color:var(--muted);font-size:10px;line-height:1.9;margin-top:18px}
+.empty{padding:26px 10px;text-align:center;color:var(--muted)}
+@media print{
+  body{background:#fff;color:#000}
+  .wrap{max-width:none;padding:0}
+  .btn,.noprint{display:none!important}
+  .card{border:1px solid #ccc;background:#fff;break-inside:avoid}
+  .route{background:#f6f6f6;border-color:#ddd}
+  .rc-code,.route i{color:#0a7a5f}
+  .total b{color:#000}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="rc"></div>
+<script src="config.js"></script>
+<script>
+(function () {
+  'use strict';
+  var q = new URLSearchParams(location.search);
+  var id = q.get('id') || '';
+  var sid = q.get('t') || '';
+  var host = document.getElementById('rc');
+  var st = {};
+  try { st = JSON.parse(localStorage.getItem('mashwarak.v1') || '{}'); } catch (e) {}
+  var LANG = q.get('lang') || st['mashwarak.lang.v1'] || 'ar';
+  var EN = LANG === 'en';
+  document.documentElement.lang = EN ? 'en' : 'ar';
+  document.documentElement.dir = EN ? 'ltr' : 'rtl';
+  document.title = EN ? 'Mashwarak — Trip receipt' : 'مشوارك — إيصال مشوار';
+
+  var T = EN ? {
+    brand: 'Mashwarak · trip receipt',
+    none: 'No trip with this number on this device.',
+    noneHint: 'Open the receipt from your trip history.',
+    back: 'Back to history',
+    receipt: 'Trip receipt',
+    base: 'Base fare', dist: 'Distance', time: 'Time', surge: 'Peak time', cls: 'Car class',
+    tip: 'Tip', disc: 'Discount', pay: 'Payment method', cash: 'Cash', wallet: 'Wallet',
+    extra: 'Extra charges', toll: 'Toll', wait: 'Waiting',
+    total: 'Total', driver: 'Driver', car: 'Car', plate: 'Plate', rate: 'Your rating',
+    print: 'Print or save PDF', share: 'Share receipt', copied: 'Link copied',
+    receiptCanceled: 'Canceled trip', canceledPill: 'Canceled', canceledNote: 'This trip was canceled — no fare was charged.',
+    foot: 'Mohamed Maged, owner &amp; developer', saved: 'Mashwarak — this receipt opens from its link on any device',
+    km: 'km', min: 'min', cur: 'EGP'
+  } : {
+    brand: 'Mashwarak · إيصال مشوار',
+    none: 'مفيش مشوار بالرقم ده على الجهاز.',
+    noneHint: 'افتح الإيصال من سجل المشاوير.',
+    back: 'رجوع للسجل',
+    receipt: 'إيصال مشوار',
+    base: 'الأجرة الأساسية', dist: 'المسافة', time: 'الوقت', surge: 'وقت الذروة', cls: 'فئة العربية',
+    tip: 'بقشيش', disc: 'خصم', pay: 'طريقة الدفع', cash: 'كاش', wallet: 'المحفظة',
+    extra: 'مصاريف إضافية', toll: 'كوبري', wait: 'انتظار',
+    total: 'الإجمالي', driver: 'السائق', car: 'العربية', plate: 'اللوحة', rate: 'تقييمك',
+    print: 'اطبع أو احفظ PDF', share: 'شير الإيصال', copied: 'اللينك اتنسخ',
+    receiptCanceled: 'إيصال مشوار ملغي', canceledPill: 'ملغي', canceledNote: 'المشوار ده اتلغى — ماتحسبش عليه أجرة.',
+    foot: 'محمد ماجد، مالك ومطوّر', saved: 'مشوارك — الإيصال بيتفتح من اللينك على أي جهاز',
+    km: 'كم', min: 'دقيقة', cur: 'جنيه'
+  };
+
+  var trip = (st.history || []).filter(function (r) { return String(r.id) === id || (sid && String(r.remoteId || '') === sid); })[0];
+  var serverOnly = false;
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function money(n) { return Math.round(Number(n) || 0).toLocaleString('en-US'); }
+  function km(m) { return ((Number(m) || 0) / 1000).toFixed(1); }
+  function mins(s) { return String(Math.max(1, Math.round((Number(s) || 0) / 60))); }
+  function when(ts) {
+    try {
+      return new Date(ts).toLocaleString(EN ? 'en-GB' : 'ar-EG-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    } catch (e) { return ''; }
+  }
+
+  var head = '<div class="bar"><div class="mm">MM</div><div><h1>' + (EN ? 'Mashwarak' : 'مشوارك') +
+    '</h1><p class="sub">' + T.brand + '</p></div></div>';
+
+  function notFound() {
+    host.innerHTML = head + '<div class="card"><div class="empty">' + T.none + '<br>' + T.noneHint + '</div>' +
+      '<a class="btn ghost" href="index.html#/history">' + T.back + '</a></div>';
+  }
+
+  /* مش موجود على الجهاز؟ نجيبه من السيرفر بلينك الإيصال (من غير بيانات شخصية) */
+  if (!trip && sid) {
+    host.innerHTML = head + '<div class="card"><div class="empty">بنجيب الإيصال…</div></div>';
+    var cfg = window.MSW_CONFIG || {};
+    fetch((cfg.SUPABASE_URL || '') + '/rest/v1/rpc/receipt_ride', {
+      method: 'POST',
+      headers: { apikey: cfg.SUPABASE_ANON_KEY || '', Authorization: 'Bearer ' + (cfg.SUPABASE_ANON_KEY || ''), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_id: sid })
+    }).then(function (r) { return r.json(); }).then(function (row) {
+      if (!row || !row.id) { notFound(); return; }
+      var fr = row.fare || {};
+      trip = {
+        id: row.id, remoteId: row.id, status: row.status,
+        pickup: { label: row.pickup_label }, dropoff: { label: row.dropoff_label },
+        distanceM: row.distance_m, durationS: row.duration_s,
+        fare: fr, tip: Number(fr.tip) || 0,
+        finishedAt: row.finished_at, createdAt: row.created_at,
+        invoice: row.invoice, paid: row.pay_method, rating: row.rating,
+        driver: { name: row.driver_name, car: row.driver_car, plate: row.driver_plate }
+      };
+      serverOnly = true;
+      paint();
+    }).catch(function () { notFound(); });
+    return;
+  }
+
+  if (!trip) { notFound(); return; }
+  paint();
+
+  function paint() {
+  var canceled = String(trip.status || '') === 'canceled';
+  var f = trip.fare || {};
+  var lines = '';
+  if (f.base != null) lines += '<div class="row"><span>' + T.base + '</span><b>' + money(f.base) + ' ' + T.cur + '</b></div>';
+  if (f.kmCost != null) lines += '<div class="row"><span>' + T.dist + ' (' + km(trip.distanceM) + ' ' + T.km + ')</span><b>' + money(f.kmCost) + ' ' + T.cur + '</b></div>';
+  if (f.minCost != null) lines += '<div class="row"><span>' + T.time + ' (' + mins(trip.durationS) + ' ' + T.min + ')</span><b>' + money(f.minCost) + ' ' + T.cur + '</b></div>';
+  if (f.surge && Number(f.surge) !== 1) lines += '<div class="row"><span>' + T.surge + '</span><b>×' + esc(f.surge) + '</b></div>';
+  if (f.mult && Number(f.mult) !== 1) lines += '<div class="row"><span>' + T.cls + '</span><b>×' + esc(f.mult) + '</b></div>';
+  if (trip.tip) lines += '<div class="row"><span>' + T.tip + '</span><b>' + money(trip.tip) + ' ' + T.cur + '</b></div>';
+  if (trip.discount) lines += '<div class="row"><span>' + T.disc + '</span><b>-' + money(trip.discount) + ' ' + T.cur + '</b></div>';
+  var exList = ((f.extras) || []).filter(function (x) { return x && Number(x.amount) > 0; });
+  var exTotal = exList.reduce(function (a, x) { return a + Number(x.amount || 0); }, 0);
+  exList.forEach(function (x) {
+    var lbl = x.k === 'toll' ? T.toll : (x.k === 'wait' ? T.wait : T.extra);
+    lines += '<div class="row"><span>' + T.extra + ' — ' + lbl + '</span><b>' + money(x.amount) + ' ' + T.cur + '</b></div>';
+  });
+  var grand = Math.round((Number(f.total) || 0) + exTotal + (Number(trip.tip) || 0));
+
+  var d = trip.driver || {};
+  var code = trip.invoice || trip.code || ('MW-' + String(trip.id || '').slice(-6).toUpperCase());
+
+  host.innerHTML = head +
+    '<div class="card">' +
+      '<div class="rc-head"><div><b>' + (canceled ? T.receiptCanceled : T.receipt) + '</b><small>' + esc(when(trip.finishedAt || trip.createdAt)) + '</small></div>' +
+        '<div class="rc-code" dir="ltr">' + esc(code) + '</div></div>' +
+      '<div class="route">' +
+        '<div><i>●</i><span>' + esc((trip.pickup && trip.pickup.label) || '—') + '</span></div>' +
+        '<div><i>■</i><span>' + esc((trip.dropoff && trip.dropoff.label) || '—') + '</span></div>' +
+      '</div>' +
+      '<div class="row"><span>' + T.dist + '</span><b>' + km(trip.distanceM) + ' ' + T.km + '</b></div>' +
+      '<div class="row"><span>' + T.time + '</span><b>' + mins(trip.durationS) + ' ' + T.min + '</b></div>' +
+      (canceled
+        ? '<div class="row"><span>' + T.canceledPill + '</span><b>' + esc(T.canceledNote) + '</b></div>'
+        : ('<div class="row"><span>' + T.pay + '</span><b>' + (trip.paid === 'wallet' ? T.wallet : T.cash) + '</b></div>' +
+           lines +
+           '<div class="total"><span>' + T.total + '</span><b>' + money(grand) + ' ' + T.cur + '</b></div>')) +
+    '</div>' +
+    '<div class="card">' +
+      '<div class="row"><span>' + T.driver + '</span><b>' + esc(d.name || '—') + '</b></div>' +
+      '<div class="row"><span>' + T.car + '</span><b>' + esc(d.car || '—') + '</b></div>' +
+      '<div class="row"><span>' + T.plate + '</span><b>' + esc(d.plate || '—') + '</b></div>' +
+      (trip.rating ? '<div class="row"><span>' + T.rate + '</span><b>' + esc(trip.rating) + ' ★</b></div>' : '') +
+    '</div>' +
+    '<button class="btn" id="shareBtn" type="button">' + T.share + '</button>' +
+    '<button class="btn ghost" id="printBtn" type="button">' + T.print + '</button>' +
+    '<a class="btn ghost" href="index.html#/history">' + T.back + '</a>' +
+    '<p class="foot">' + T.foot + '<br><span dir="ltr">ENG/ MOHAMED MAGED &middot; OWNER &amp; DEVELOPER</span><br>' + T.saved + '</p>';
+
+  document.getElementById('printBtn').addEventListener('click', function () { window.print(); });
+
+  document.getElementById('shareBtn').addEventListener('click', function () {
+    var shareId = (trip && trip.remoteId) ? 't=' + encodeURIComponent(trip.remoteId) : 'id=' + encodeURIComponent(id);
+    var url = location.origin + location.pathname + '?' + shareId + (EN ? '&lang=en' : '');
+    var text = (EN ? 'Mashwarak receipt ' : 'إيصال مشوارك ') + code + ' — ' + money(grand) + ' ' + T.cur;
+    if (navigator.share) {
+      navigator.share({ title: EN ? 'Mashwarak receipt' : 'إيصال مشوارك', text: text, url: url }).catch(function () {});
+      return;
+    }
+    try {
+      navigator.clipboard.writeText(text + '\n' + url);
+      var b = document.getElementById('shareBtn');
+      b.textContent = T.copied;
+      setTimeout(function () { b.textContent = T.share; }, 1800);
+    } catch (e) {}
+  });
+  }
+
+})();
+</script>
+</body>
+</html>

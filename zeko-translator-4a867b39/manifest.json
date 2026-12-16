@@ -1,0 +1,66 @@
+{
+ "name": "Zeko Translator",
+ "short_name": "Zeko",
+ "start_url": ".",
+ "display": "standalone",
+ "background_color": "#0e1330",
+ "theme_color": "#0e1330",
+ "lang": "ar",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ],
+ "description": "ترجمة فورية نص وصوت وكاميرا، 40 لغة، بدون حساب · Instant text, voice and camera translation, 40 languages, no account",
+ "dir": "rtl",
+ "shortcuts": [
+  {
+   "name": "كاميرا · Camera",
+   "url": "./?mode=cam",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "محادثة · Conversation",
+   "url": "./?mode=conv",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ],
+ "share_target": {
+  "action": "./",
+  "method": "GET",
+  "params": {
+   "text": "text"
+  }
+ }
+}

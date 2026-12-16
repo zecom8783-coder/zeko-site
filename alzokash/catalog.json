@@ -1,0 +1,55 @@
+{
+ "note": "لإضافة محتوى: عدّل هذا الملف فقط (ومعاه ملفات الفيديو على استضافتك). فيلم: src. مسلسل: seasons[{n,episodes[{title,src,subs}]}]. ترجمة: subs إما \"ملف.srt\" أو [{lang:\"ar\",label:\"عربي\",src:\"ملف.srt\"}] — SRT أو VTT، وتظهر كزر \"ترجمة\" في المشغل. تقدر كمان تحط رابط هذا الملف على استضافتك من ⚙ إعدادات المكتبة وتحدّث المحتوى من غير نسخة جديدة من التطبيق. ضيف فقط ما تملك حقوقه.",
+ "items": [
+  {
+   "id": "sample-bbb",
+   "title": "Big Buck Bunny - مقطع قصير (تجريبي مرخص)",
+   "type": "movie",
+   "year": 2008,
+   "genre": "تجريبي",
+   "desc": "مقطع قصير من فيلم Blender Foundation المفتوح برخصة CC-BY. للتجربة فقط.",
+   "src": "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4"
+  },
+  {
+   "id": "sample-hls",
+   "title": "اختبار جودات HLS (تجريبي)",
+   "type": "movie",
+   "year": 2008,
+   "genre": "تجريبي",
+   "desc": "بث HLS تجريبي عام بعدة جودات لاختبار اختيار الجودة. للتجربة فقط.",
+   "src": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
+  },
+  {
+   "id": "sample-series",
+   "title": "مسلسل تجريبي (هيكل المواسم والحلقات)",
+   "type": "series",
+   "year": 2010,
+   "genre": "تجريبي",
+   "desc": "مثال على شكل المسلسل: موسمين وحلقات. الفيديوهات تجريبية مرخصة CC-BY من Blender Foundation.",
+   "seasons": [
+    {
+     "n": 1,
+     "episodes": [
+      {
+       "title": "الحلقة 1 - Sintel إعلان",
+       "src": "https://download.blender.org/durian/trailer/sintel_trailer-480p.mp4"
+      },
+      {
+       "title": "الحلقة 2 - Big Buck Bunny مقطع",
+       "src": "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "episodes": [
+      {
+       "title": "الحلقة 1 - Sintel إعلان",
+       "src": "https://download.blender.org/durian/trailer/sintel_trailer-480p.mp4"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

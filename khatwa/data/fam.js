@@ -1,0 +1,22 @@
+window.FAMS=[
+{r:"decide",f:[["decide","يقرر (فعل)"],["decision","قرار"],["decisive","حاسم"]],q:"We need to ___ before Friday.",a:"decide"},
+{r:"succeed",f:[["succeed","ينجح (فعل)"],["success","نجاح"],["successful","ناجح"],["successfully","بنجاح"]],q:"She runs a very ___ company.",a:"successful"},
+{r:"care",f:[["care","يهتم / اهتمام"],["careful","حريص"],["carefully","بحذر"],["careless","مهمل"]],q:"Drive ___ at night.",a:"carefully"},
+{r:"create",f:[["create","يبتكر (فعل)"],["creation","إبداع / خلق"],["creative","مبدع"],["creativity","الإبداعية"]],q:"She is a very ___ designer.",a:"creative"},
+{r:"produce",f:[["produce","ينتج (فعل)"],["product","منتج"],["production","إنتاج"],["productive","منتج/مثمر"]],q:"This factory can ___ 500 cars a day.",a:"produce"},
+{r:"differ",f:[["differ","يختلف (فعل)"],["difference","فرق"],["different","مختلف"],["differently","بشكل مختلف"]],q:"What is the ___ between these two?",a:"difference"},
+{r:"importance",f:[["important","مهم"],["importance","أهمية"],["importantly","بشكل مهم"],["unimportant","غير مهم"]],q:"He doesn't understand the ___ of sleep.",a:"importance"},
+{r:"help",f:[["help","يساعد (فعل)"],["helpful","مفيد"],["helpless","عاجز"],["unhelpful","مش مفيد"]],q:"Your notes were really ___.",a:"helpful"},
+{r:"use",f:[["use","يستخدم (فعل)"],["useful","مفيد"],["useless","مش مفيد"],["usage","استخدام"]],q:"This app is ___ for beginners.",a:"useful"},
+{r:"beauty",f:[["beauty","جمال"],["beautiful","جميل"],["beautifully","بشكل جميل"],["beautify","يجمل"]],q:"She sang ___ at the wedding.",a:"beautifully"},
+{r:"danger",f:[["danger","خطر"],["dangerous","خطير"],["dangerously","بشكل خطير"],["endangered","مهدد بالانقراض"]],q:"Driving fast is ___.",a:"dangerous"},
+{r:"science",f:[["science","علم"],["scientist","عالم"],["scientific","علمي"],["scientifically","علمياً"]],q:"They did a ___ study on sleep.",a:"scientific"},
+{r:"employ",f:[["employ","يوظف (فعل)"],["employer","صاحب العمل"],["employee","موظف"],["employment","توظيف"]],q:"She is a new ___ at the bank.",a:"employee"},
+{r:"inform",f:[["inform","يبلغ (فعل)"],["information","معلومات"],["informative","مفيد بالمعلومات"],["informed","مطلع"]],q:"The talk was very ___.",a:"informative"},
+{r:"compete",f:[["compete","ينافس (فعل)"],["competition","منافسة"],["competitive","تنافسي"],["competitor","منافس"]],q:"The market is very ___.",a:"competitive"},
+{r:"imagine",f:[["imagine","يتخيل (فعل)"],["imagination","خيال"],["imaginative","واسع الخيال"],["imaginary","خيالي (مش حقيقي)"]],q:"Children have a strong ___.",a:"imagination"},
+{r:"explain",f:[["explain","يشرح (فعل)"],["explanation","شرح"],["explanatory","توضيحي"],["inexplicable","غير قابل للتفسير"]],q:"Thanks for the clear ___.",a:"explanation"},
+{r:"enjoy",f:[["enjoy","يستمتع (فعل)"],["enjoyment","متعة"],["enjoyable","ممتع"],["joy","فرحة"]],q:"The trip was really ___.",a:"enjoyable"},
+{r:"strength",f:[["strong","قوي"],["strength","قوة"],["strengthen","يقوي (فعل)"],["strongly","بشدة"]],q:"He has great ___ in his arms.",a:"strength"},
+{r:"happiness",f:[["happy","سعيد"],["happiness","سعادة"],["happily","بسعادة"],["unhappy","مش سعيد"]],q:"They lived ___ ever after.",a:"happily"}
+];

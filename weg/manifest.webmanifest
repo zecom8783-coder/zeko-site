@@ -1,0 +1,18 @@
+{
+  "name": "Weg — كورس الألماني من الصفر لـ C2",
+  "short_name": "Weg",
+  "description": "كورس ألماني كامل بالعربي: A1 حتى C2 — مفردات، قواعد، حوارات، استماع، تمارين ومراجعة متباعدة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e0f12",
+  "theme_color": "#0e0f12",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16233f">
+<title>بونجور — كورس الفرنساوي</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <button id="backBtn" class="icon-btn hidden" aria-label="رجوع">‹</button>
+    <a href="#/home" id="brand"><span class="brand-fr">Bonjour</span><span class="brand-ar">بونجور</span></a>
+    <span id="brandmark" role="img" aria-label="محمد ماجد، مالك ومطوّر" title="محمد ماجد، مالك ومطوّر"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="1.6" y="1.6" width="60.8" height="60.8" rx="14" fill="none" stroke="currentColor" stroke-width="2"/><text x="32" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="25" letter-spacing="1.5" fill="currentColor">MM</text></svg></span>
+    <button id="searchBtn" class="icon-btn" aria-label="بحث">⌕</button>
+    <div id="topRight"></div>
+  </header>
+  <main id="view"></main>
+  <nav id="tabbar">
+    <a href="#/home" data-tab="home"><span class="ic">◆</span><span>تعلّم</span></a>
+    <a href="#/dict" data-tab="dict"><span class="ic">⌕</span><span>قاموس</span></a>
+    <a href="#/grammar" data-tab="grammar"><span class="ic">§</span><span>قواعد</span></a>
+    <a href="#/exams" data-tab="exams"><span class="ic">✎</span><span>امتحانات</span></a>
+    <a href="#/me" data-tab="me"><span class="ic">☺</span><span>أنا</span></a>
+  </nav>
+  <footer id="sitefoot">
+    <svg class="mm" viewBox="0 0 64 64" aria-hidden="true"><rect x="1.6" y="1.6" width="60.8" height="60.8" rx="14" fill="none" stroke="currentColor" stroke-width="2"/><text x="32" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="25" letter-spacing="1.5" fill="currentColor">MM</text></svg>
+    <span class="foot-txt"><span class="foot-ar">محمد ماجد، مالك ومطوّر</span><span class="foot-en">ENG/ MOHAMED MAGED · OWNER &amp; DEVELOPER</span></span>
+  </footer>
+</div>
+<div id="splash">
+  <div class="splash-in">
+    <svg class="mm" viewBox="0 0 64 64" aria-hidden="true"><rect x="1.6" y="1.6" width="60.8" height="60.8" rx="14" fill="none" stroke="currentColor" stroke-width="2"/><text x="32" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="25" letter-spacing="1.5" fill="currentColor">MM</text></svg>
+    <div class="splash-fr">Bonjour</div>
+    <div class="splash-ar">بونجور</div>
+    <div class="splash-name">محمد ماجد، مالك ومطوّر</div>
+    <div class="splash-own">ENG/ MOHAMED MAGED · OWNER &amp; DEVELOPER</div>
+  </div>
+</div>
+<div id="toast" class="hidden" role="status" aria-live="polite"></div>
+<audio id="player" preload="none"></audio>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

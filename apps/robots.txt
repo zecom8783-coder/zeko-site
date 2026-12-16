@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zeko-apps.onrender.com/apps/sitemap.xml

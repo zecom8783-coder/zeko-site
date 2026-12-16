@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<link rel="canonical" href="https://zeko-apps.onrender.com/docmaster-ai/">
+<meta name="description" content="DocMaster AI — ماسح المستندات — من متجر زيكو، تطبيقات وبرامج محمد ماجد.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A1120">
+<title>DocMaster AI — ماسح المستندات</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ===== splash ===== -->
+  <section class="screen splash active" id="s-splash">
+    <div class="splash-inner">
+      <div class="logo-mark">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#14B8A6"/><stop offset="1" stop-color="#3B5BFF"/>
+          </linearGradient></defs>
+          <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#lg)"/>
+          <rect x="20" y="15" width="24" height="30" rx="3" fill="#fff" opacity=".95"/>
+          <g stroke="#94A3B8" stroke-width="2" stroke-linecap="round">
+            <path d="M25 22h14M25 27h14M25 32h14M25 37h8"/>
+          </g>
+          <g stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none">
+            <path d="M12 20v-5a3 3 0 0 1 3-3h5"/><path d="M52 20v-5a3 3 0 0 0-3-3h-5"/>
+            <path d="M12 44v5a3 3 0 0 0 3 3h5"/><path d="M52 44v5a3 3 0 0 1-3 3h-5"/>
+          </g>
+        </svg>
+      </div>
+      <h1>DocMaster AI</h1>
+      <p class="splash-tag" data-i18n="tagline"></p>
+      <div class="splash-owner" data-i18n="owner"></div>
+      <a href="https://zeko-apks.onrender.com/docmaster-ai/download/DocMaster-AI-2.6.0.apk" download style="display:inline-block;margin-top:12px;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-size:13px;font-weight:700;text-decoration:none">تحميل تطبيق الأندرويد (APK)</a>
+      <div class="splash-loader"><i></i></div>
+    </div>
+  </section>
+
+  <!-- ===== auth ===== -->
+  <section class="screen" id="s-auth">
+    <div class="auth-wrap">
+      <div class="logo-mark sm">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="16" fill="url(#lg)"/>
+        <rect x="20" y="15" width="24" height="30" rx="3" fill="#fff" opacity=".95"/>
+        <g stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none">
+          <path d="M12 20v-5a3 3 0 0 1 3-3h5"/><path d="M52 20v-5a3 3 0 0 0-3-3h-5"/>
+          <path d="M12 44v5a3 3 0 0 0 3 3h5"/><path d="M52 44v5a3 3 0 0 1-3 3h-5"/></g></svg>
+      </div>
+      <h2 data-i18n="welcome"></h2>
+      <p class="muted" data-i18n="authSub"></p>
+      <label class="field"><span data-i18n="yourName"></span><input id="auth-name" type="text" autocomplete="name" placeholder="محمد"></label>
+      <label class="field"><span data-i18n="pinOptional"></span><input id="auth-pin" type="tel" inputmode="numeric" maxlength="6" placeholder="****"></label>
+      <button class="btn primary block" id="btn-auth-go" data-i18n="start"></button>
+      <button class="link-btn block" id="btn-auth-skip" data-i18n="skip"></button>
+    </div>
+  </section>
+
+  <!-- ===== lock ===== -->
+  <section class="screen" id="s-lock">
+    <div class="auth-wrap">
+      <div class="logo-mark sm"><svg viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="16" fill="url(#lg)"/><path d="M22 30v-4a10 10 0 0 1 20 0v4" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round"/><rect x="17" y="30" width="30" height="22" rx="5" fill="#fff"/></svg></div>
+      <h2 data-i18n="enterPin"></h2>
+      <input id="lock-pin" class="pin-input" type="tel" inputmode="numeric" maxlength="6" placeholder="••••">
+      <button class="btn primary block" id="btn-lock-go" data-i18n="unlock"></button>
+    </div>
+  </section>
+
+  <!-- ===== home ===== -->
+  <section class="screen" id="s-home">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon-96.png" alt="">
+        <div><b>DocMaster AI</b><small id="home-hello"></small></div>
+      </div>
+      <button class="icon-btn" id="btn-home-view" aria-label="view">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-home-pro" aria-label="pro">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8L12 3z" stroke-linejoin="round"/></svg>
+      </button>
+    </header>
+    <div class="pad">
+      <div class="searchbar" id="btn-home-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4" stroke-linecap="round"/></svg>
+        <span data-i18n="search"></span>
+      </div>
+
+      <div class="hero">
+        <div class="hero-txt">
+          <h2 data-i18n="scanDoc"></h2>
+          <p data-i18n="scanHint"></p>
+        </div>
+        <div class="hero-actions">
+          <button class="btn white" id="btn-home-scan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" stroke-linecap="round"/><path d="M4 12h16" stroke-linecap="round"/></svg>
+            <span data-i18n="scan"></span>
+          </button>
+          <button class="btn glass" id="btn-home-import">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 16V4m0 0L8 8m4-4 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" stroke-linecap="round"/></svg>
+            <span data-i18n="importFile"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="tiles">
+        <button class="tile" id="tile-scan"><span class="ico teal">◧</span><b data-i18n="scan"></b></button>
+        <button class="tile" id="tile-ocr"><span class="ico indigo">A</span><b data-i18n="ocr"></b></button>
+        <button class="tile" id="tile-folders"><span class="ico amber">▤</span><b data-i18n="folders"></b></button>
+        <button class="tile" id="tile-merge"><span class="ico slate">⇄</span><b data-i18n="merge"></b></button>
+      </div>
+
+      <div class="plan-strip" id="plan-strip"></div>
+
+      <div class="section-head"><h3 data-i18n="recent"></h3><button class="link-btn" id="btn-all-docs" data-i18n="seeAll"></button></div>
+      <div id="home-docs" class="doc-list"></div>
+    </div>
+  </section>
+
+  <!-- ===== scan ===== -->
+  <section class="screen dark" id="s-scan">
+    <div class="cam-wrap">
+      <video id="cam" playsinline muted></video>
+      <div class="cam-empty" id="cam-empty">
+        <p data-i18n="cameraOff"></p>
+        <button class="btn primary sm" id="btn-open-camera" data-i18n="openCamera"></button>
+        <button class="link-btn" id="btn-gallery" data-i18n="fromGallery"></button>
+      </div>
+      <div class="cam-frame"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div>
+      <div class="cam-top">
+        <button class="round-btn" id="btn-scan-close">✕</button>
+        <span class="chip" id="scan-count">0</span>
+        <button class="round-btn" id="btn-torch">☀</button>
+      </div>
+      <div class="cam-options" id="cam-options">
+        <button class="opt" id="opt-mode"><b id="opt-mode-label">مستند</b><small>نوع المسح</small></button>
+        <button class="opt" id="opt-filter"><b id="opt-filter-label">ألوان</b><small>الفلتر</small></button>
+        <button class="opt" id="opt-auto"><b id="opt-auto-label">يدوي</b><small>التصوير</small></button>
+        <button class="opt" id="opt-flip"><b>⟲</b><small>الكاميرا</small></button>
+      </div>
+      <div class="cam-bottom">
+        <button class="round-btn" id="btn-gallery2">▣</button>
+        <button class="shutter" id="btn-shot"><span></span></button>
+        <button class="round-btn" id="btn-scan-done">✓</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== review ===== -->
+  <section class="screen" id="s-review">
+    <header class="topbar"><button class="icon-btn" id="btn-review-back">‹</button><b data-i18n="pages"></b><button class="icon-btn" id="btn-review-done">✓</button></header>
+    <div class="pad">
+      <div class="review-grid" id="review-grid"></div>
+      <button class="btn ghost block" id="btn-review-add" data-i18n="addPage"></button>
+      <label class="field"><span data-i18n="docTitle"></span><input id="review-title" type="text" placeholder="مستند"></label>
+      <button class="btn primary block" id="btn-review-save" data-i18n="saveDoc"></button>
+    </div>
+  </section>
+
+  <!-- ===== editor ===== -->
+  <section class="screen dark" id="s-edit">
+    <header class="topbar"><button class="icon-btn" id="btn-edit-back">‹</button><b data-i18n="crop"></b><button class="icon-btn" id="btn-edit-apply">✓</button></header>
+    <div class="edit-stage"><div class="edit-canvas-wrap" id="edit-wrap"><canvas id="edit-canvas"></canvas><div id="edit-handles"></div></div></div>
+    <div class="edit-bar">
+      <div class="chips" id="edit-filters"></div>
+      <div class="edit-row">
+        <button class="chip-btn" id="btn-edit-auto" data-i18n="autoDetect"></button>
+        <button class="chip-btn" id="btn-edit-rotl">⟲</button>
+        <button class="chip-btn" id="btn-edit-rotr">⟳</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== document ===== -->
+  <section class="screen" id="s-doc">
+    <header class="topbar"><button class="icon-btn" id="btn-doc-back">‹</button><b id="doc-head-title"></b><button class="icon-btn" id="btn-doc-more">⋯</button></header>
+    <div class="pad">
+      <div class="doc-meta" id="doc-meta"></div>
+      <div class="review-grid" id="doc-pages"></div>
+      <div class="section-head"><h3 data-i18n="tools"></h3></div>
+      <div class="action-grid" id="doc-actions"></div>
+    </div>
+  </section>
+
+  <!-- ===== folders ===== -->
+  <section class="screen" id="s-folders">
+    <header class="topbar"><b data-i18n="folders"></b><button class="icon-btn" id="btn-new-folder">+</button></header>
+    <div class="pad"><div id="folder-list" class="folder-list"></div></div>
+  </section>
+
+  <section class="screen" id="s-folder">
+    <header class="topbar"><button class="icon-btn" id="btn-folder-back">‹</button><b id="folder-title"></b><button class="icon-btn" id="btn-folder-rename">⋯</button></header>
+    <div class="pad"><div id="folder-docs" class="doc-list"></div></div>
+  </section>
+
+  <!-- ===== ocr ===== -->
+  <section class="screen" id="s-ocr">
+    <header class="topbar"><b data-i18n="ocr"></b><button class="icon-btn" id="btn-ocr-refresh">⟳</button></header>
+    <div class="pad">
+      <p class="muted" data-i18n="ocrHint"></p>
+      <div class="row-between"><h3 data-i18n="ocrLang"></h3></div>
+      <div class="chips" id="ocr-langs" style="padding-bottom:12px"></div>
+      <div class="row-between"><h3 data-i18n="chooseDoc"></h3><button class="link-btn" id="btn-ocr-run" data-i18n="extractText"></button></div>
+      <div id="ocr-docs" class="pick-list"></div>
+      <textarea id="ocr-text" class="ocr-text" rows="10"></textarea>
+      <div class="ocr-foot"><span id="ocr-stats" class="muted"></span><span id="ocr-progress" class="muted"></span></div>
+      <div class="row-2">
+        <button class="btn ghost" id="btn-ocr-copy" data-i18n="copy"></button>
+        <button class="btn ghost" id="btn-ocr-word" data-i18n="exportWord"></button>
+      </div>
+      <button class="btn primary block" id="btn-ocr-save" data-i18n="saveAsDoc"></button>
+    </div>
+  </section>
+
+  <!-- ===== search ===== -->
+  <section class="screen" id="s-search">
+    <header class="topbar"><button class="icon-btn" id="btn-search-back">‹</button>
+      <input id="search-input" class="search-input" type="search" placeholder="اكتب كلمة…">
+    </header>
+    <div class="pad"><div id="search-results" class="doc-list"></div></div>
+  </section>
+
+  <!-- ===== settings ===== -->
+  <section class="screen" id="s-settings">
+    <header class="topbar"><b data-i18n="settings"></b></header>
+    <div class="pad" id="settings-body"></div>
+  </section>
+
+  <!-- ===== pro ===== -->
+  <section class="screen" id="s-pro">
+    <header class="topbar"><button class="icon-btn" id="btn-pro-back">‹</button><b data-i18n="pro"></b></header>
+    <div class="pad" id="pro-body"></div>
+  </section>
+
+  <!-- ===== viewer ===== -->
+  <section class="screen dark" id="s-viewer">
+    <header class="topbar"><button class="icon-btn" id="btn-viewer-close">✕</button><b id="viewer-title"></b><span></span></header>
+    <div class="viewer-stage"><img id="viewer-img" alt=""></div>
+    <div class="viewer-bar"><button class="chip-btn" id="btn-viewer-prev">‹</button><span id="viewer-count"></span><button class="chip-btn" id="btn-viewer-next">›</button></div>
+  </section>
+
+  <nav id="tabbar">
+    <button data-tab="home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 11.5 12 4l8 7.5" stroke-linecap="round"/><path d="M6 10.5V20h12v-9.5" stroke-linejoin="round"/></svg><span data-i18n="home"></span></button>
+    <button data-tab="folders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h4l2 2.5h6.5a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-10Z" stroke-linejoin="round"/></svg><span data-i18n="folders"></span></button>
+    <button class="fab" data-tab="scan"><span></span></button>
+    <button data-tab="ocr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 5h6M5 12h14M5 19h9" stroke-linecap="round"/><path d="M16 5h3v4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="ocr"></span></button>
+    <button data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.4-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.6a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4Z" stroke-linejoin="round"/></svg><span data-i18n="settings"></span></button>
+  </nav>
+
+  <div id="busy" class="busy" hidden><div class="spinner"></div><p id="busy-text"></p><div class="bar"><i id="busy-bar"></i></div></div>
+  <div id="modal-root"></div>
+  <div id="toast" class="toast"></div>
+  <input id="file-images" type="file" accept="image/*" multiple hidden>
+  <input id="file-camera" type="file" accept="image/*" capture="environment" hidden>
+  <input id="file-pdf" type="file" accept="application/pdf" hidden>
+  <input id="file-restore" type="file" accept="application/json,.json" hidden>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

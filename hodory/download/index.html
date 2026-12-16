@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<link rel="canonical" href="https://zeko-apps.onrender.com/hodory/download/">
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحميل حضوري بأمان (Android)</title>
+<meta name="description" content="حمّل تطبيق حضوري للأندرويد بأمان: رابط رسمي، بصمة الملف، توقيع التطبيق، وتحديثات بتتأكد من نفسها.">
+<meta property="og:title" content="حضوري: نظام الحضور والمرتبات والموارد البشرية لمواقع العمل">
+<meta property="og:description" content="بصمة GPS وسيلفي، مرتبات وتسويات، قسيمة مرتب بالتأمينات والضريبة، وموارد بشرية على قانون العمل المصري. عربي وإنجليزي.">
+<meta property="og:image" content="https://zeko-apps.onrender.com/hodory/hero.webp">
+<meta property="og:type" content="website">
+<link rel="icon" href="app-icon.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B1F4A; --navy2: #123CBE; --blue: #1C4CCF; --orange: #F08A24; --orange2: #d97a14;
+    --ink: #1c2530; --ink2: #55606e; --hairline: #dce4f2; --sand: #f3f6fc; --card: #ffffff;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Tajawal', system-ui, 'Segoe UI', sans-serif; background: var(--sand); color: var(--ink); line-height: 1.7; }
+  img, video { max-width: 100%; }
+  a { color: var(--navy); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+
+  /* ---------- top nav ---------- */
+  .nav { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(12px); background: rgba(247,245,241,.85); border-bottom: 1px solid var(--hairline); }
+  .nav-in { display: flex; align-items: center; gap: 14px; padding: 10px 0; }
+  .nav-brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 17px; }
+  .nav-brand img { width: 30px; height: 30px; border-radius: 8px; }
+  .nav-links { display: none; gap: 18px; margin-inline-start: 12px; }
+  .nav-links a { text-decoration: none; color: var(--ink2); font-size: 14px; font-weight: 500; }
+  .nav-links a:hover { color: var(--navy); }
+  .nav-cta { margin-inline-start: auto; background: var(--orange); color: #fff !important; text-decoration: none; font-weight: 700; font-size: 14px; border-radius: 999px; padding: 8px 16px; white-space: nowrap; }
+  .nav-cta:hover { background: var(--orange2); }
+  @media (min-width: 760px) { .nav-links { display: flex; } }
+
+  /* ---------- hero ---------- */
+  .hero { background: linear-gradient(160deg, var(--navy) 0%, var(--navy2) 62%, var(--blue) 100%); color: #fff; padding: 44px 0 52px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset-inline-end: -120px; top: -140px; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgba(232,115,26,.28), transparent 65%); }
+  .hero::after { content: ''; position: absolute; inset-inline-start: -100px; bottom: -160px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.07), transparent 65%); }
+  .hero-grid { display: grid; gap: 30px; position: relative; z-index: 1; }
+  @media (min-width: 880px) { .hero-grid { grid-template-columns: 1.05fr .95fr; align-items: center; } }
+  .eyebrow { display: inline-block; font-size: 13px; font-weight: 700; color: #ffc799; background: rgba(232,115,26,.14); border: 1px solid rgba(232,115,26,.35); border-radius: 999px; padding: 4px 14px; margin-bottom: 16px; }
+  .hero h1 { font-size: 30px; font-weight: 800; line-height: 1.5; margin-bottom: 14px; }
+  @media (min-width: 760px) { .hero h1 { font-size: 40px; } }
+  .hero .sub { color: #c9d6e8; font-size: 16px; max-width: 56ch; margin-bottom: 22px; }
+  .hero-ctas { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; padding: 13px 24px; font-weight: 700; font-size: 15px; text-decoration: none; border: 1.5px solid transparent; cursor: pointer; font-family: inherit; min-height: 50px; }
+  .btn-primary { background: var(--orange); color: #fff; }
+  .btn-primary:hover { background: var(--orange2); }
+  .btn-ghost { background: rgba(255,255,255,.08); color: #fff; border-color: rgba(255,255,255,.35); }
+  .btn-ghost:hover { background: rgba(255,255,255,.16); }
+  .hero-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { font-size: 12.5px; font-weight: 500; color: #dbe4f0; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); border-radius: 999px; padding: 5px 13px; }
+  .chip b { color: #ffc799; font-weight: 700; }
+  .hero-media { position: relative; }
+  .video-frame { background: #0d1c30; border: 1px solid rgba(255,255,255,.14); border-radius: 24px; padding: 10px; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+  .video-frame video { width: 100%; border-radius: 16px; display: block; }
+  .video-cap { text-align: center; color: #b9c6d8; font-size: 13px; margin-top: 10px; }
+
+  /* ---------- industries strip ---------- */
+  .strip { background: var(--navy2); border-top: 1px solid rgba(255,255,255,.08); padding: 14px 0; }
+  .strip-in { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center; color: #b9c6d8; font-size: 13.5px; }
+  .strip b { color: #fff; font-weight: 700; }
+  .strip .dot { color: var(--orange); }
+
+  /* ---------- sections ---------- */
+  section { padding: 52px 0; }
+  .sec-head { max-width: 640px; margin-bottom: 28px; }
+  .sec-eyebrow { color: var(--orange); font-weight: 700; font-size: 13.5px; margin-bottom: 6px; }
+  .sec-head h2 { font-size: 25px; font-weight: 800; color: var(--navy); line-height: 1.5; }
+  @media (min-width: 760px) { .sec-head h2 { font-size: 30px; } }
+  .sec-head p { color: var(--ink2); margin-top: 6px; font-size: 15.5px; }
+
+  /* ---------- feature grid ---------- */
+  .feats { display: grid; gap: 12px; }
+  @media (min-width: 640px) { .feats { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 960px) { .feats { grid-template-columns: repeat(3, 1fr); } }
+  .feat { background: var(--card); border: 1px solid var(--hairline); border-radius: var(--radius); padding: 20px; transition: transform .15s ease, box-shadow .15s ease; }
+  .feat:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(21,42,70,.09); }
+  .feat .ic { width: 42px; height: 42px; border-radius: 12px; background: rgba(18,60,190,.08); color: var(--navy2); display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+  .feat .ic svg { width: 22px; height: 22px; }
+  .feat b { display: block; font-size: 16.5px; font-weight: 800; color: var(--navy2); margin-bottom: 5px; }
+  .feat span { color: var(--ink2); font-size: 14.5px; line-height: 1.75; display: block; }
+
+  /* ---------- new strip ---------- */
+  .new { background: linear-gradient(135deg, #eef3fd, #e7eefe); border: 1px solid #cfddf7; border-radius: var(--radius); padding: 20px 22px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .new .tag { background: var(--orange); color: #fff; font-weight: 800; font-size: 13px; border-radius: 999px; padding: 5px 14px; white-space: nowrap; }
+  .new ul { list-style: none; display: flex; gap: 8px 18px; flex-wrap: wrap; }
+  .new li { font-size: 14.5px; font-weight: 500; color: var(--ink); }
+  .new li::before { content: '✦ '; color: var(--orange); }
+
+  /* ---------- gallery ---------- */
+  .gallery { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 16px; -webkit-overflow-scrolling: touch; }
+  .gallery::-webkit-scrollbar { height: 6px; }
+  .gallery::-webkit-scrollbar-thumb { background: #cfc9bd; border-radius: 3px; }
+  .shot { flex: 0 0 200px; scroll-snap-align: start; }
+  .shot .frame { border-radius: 20px; overflow: hidden; border: 1px solid var(--hairline); box-shadow: 0 10px 28px rgba(21,42,70,.10); background: #fff; }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot figcaption { text-align: center; font-size: 13px; color: var(--ink2); margin-top: 8px; font-weight: 500; }
+  @media (min-width: 760px) { .shot { flex-basis: 220px; } }
+  .gal-hint { text-align: center; color: var(--ink2); font-size: 12.5px; margin-top: -4px; }
+
+  /* ---------- pricing ---------- */
+  .pricing { background: linear-gradient(135deg, var(--navy), var(--navy2)); border-radius: 26px; color: #fff; padding: 34px 28px; display: grid; gap: 24px; position: relative; overflow: hidden; }
+  .pricing::after { content: ''; position: absolute; inset-inline-start: -60px; bottom: -90px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(232,115,26,.25), transparent 65%); }
+  @media (min-width: 820px) { .pricing { grid-template-columns: auto 1fr auto; align-items: center; padding: 40px 44px; } }
+  .price-num { font-size: 44px; font-weight: 800; line-height: 1.2; }
+  .price-num small { display: block; font-size: 15px; font-weight: 500; color: #b9c6d8; }
+  .price-points { list-style: none; display: grid; gap: 8px; position: relative; z-index: 1; }
+  .price-points li { color: #dbe4f0; font-size: 15px; }
+  .price-points li::before { content: '✓ '; color: var(--orange); font-weight: 800; }
+  .price-cta { position: relative; z-index: 1; }
+
+  /* ---------- steps ---------- */
+  .steps { display: grid; gap: 12px; }
+  @media (min-width: 760px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+  .step { background: var(--card); border: 1px solid var(--hairline); border-radius: var(--radius); padding: 20px; }
+  .step .n { width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+  .step b { display: block; color: var(--navy2); font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+  .step span { color: var(--ink2); font-size: 14.5px; }
+
+  /* ---------- final CTA ---------- */
+  .final { background: var(--card); border: 1px solid var(--hairline); border-radius: 26px; padding: 40px 24px; text-align: center; }
+  .final h2 { color: var(--navy); font-size: 24px; font-weight: 800; margin-bottom: 8px; }
+  .final p { color: var(--ink2); margin-bottom: 20px; }
+  .final .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-navy:hover { background: var(--navy2); }
+  .btn-line { background: #fff; color: var(--navy); border-color: var(--hairline); }
+  .btn-line:hover { background: var(--sand); }
+  .phone-line { direction: ltr; unicode-bidi: embed; }
+  .soon { text-align: center; color: var(--ink2); font-size: 13px; margin-top: 14px; }
+  .soon b { color: var(--navy); }
+
+  footer { padding: 26px 0 34px; color: var(--ink2); font-size: 13.5px; text-align: center; }
+  footer .owner { color: var(--navy); font-weight: 700; margin-top: 4px; }
+  footer .owner-id { margin-top: 12px; display: inline-flex; align-items: center; gap: 9px; direction: ltr; color: var(--navy); font-family: Inter, system-ui, sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 1.4px; }
+  footer .all-apps { margin-top: 14px; }
+  footer .all-apps a { color: var(--navy); font-weight: 700; font-size: 13.5px; text-decoration: none; border-bottom: 1px solid rgba(58,10,20,.28); padding-bottom: 1px; }
+  footer .mm { width: 28px; height: 28px; border-radius: 50%; border: 1.4px solid rgba(58,10,20,.38); background: rgba(58,10,20,.04); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; letter-spacing: -.3px; color: var(--navy); }
+
+  /* ---------- v2 polish ---------- */
+  :root { --shadow-s: 0 1px 2px rgba(11,31,74,.05), 0 6px 18px rgba(11,31,74,.06); --shadow-m: 0 2px 4px rgba(11,31,74,.06), 0 18px 44px rgba(11,31,74,.12); }
+  body { -webkit-font-smoothing: antialiased; background: #f5f8fe; }
+  .nav { background: rgba(255,255,255,.82); border-bottom: 1px solid rgba(220,228,242,.9); }
+  .nav-cta, .btn-primary { background: linear-gradient(180deg, #f59a3c, #ee7f16); box-shadow: 0 8px 20px rgba(240,138,36,.35), inset 0 1px 0 rgba(255,255,255,.35); }
+  .nav-cta:hover, .btn-primary:hover { background: linear-gradient(180deg, #f59a3c, #e3730c); transform: translateY(-1px); }
+  .btn { transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+  .btn-navy { box-shadow: 0 8px 20px rgba(11,31,74,.28); }
+  .hero { padding: 64px 0 72px; background: radial-gradient(900px 420px at 85% -10%, rgba(94,140,255,.35), transparent 60%), radial-gradient(700px 360px at 5% 110%, rgba(240,138,36,.18), transparent 60%), linear-gradient(160deg, #081a40 0%, #0f33a8 60%, #1c4ccf 100%); }
+  .hero h1 { font-size: 34px; letter-spacing: -.2px; text-shadow: 0 2px 24px rgba(0,0,0,.25); }
+  @media (min-width: 760px) { .hero h1 { font-size: 48px; line-height: 1.45; } }
+  .hero .sub { font-size: 17px; color: #d3def0; }
+  .eyebrow { backdrop-filter: blur(6px); }
+  .chip { backdrop-filter: blur(6px); padding: 6px 14px; }
+  .video-frame { border-radius: 28px; padding: 12px; background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.04)); border: 1px solid rgba(255,255,255,.22); box-shadow: 0 40px 90px rgba(3,10,35,.55), 0 0 0 1px rgba(255,255,255,.04) inset; }
+  .strip { background: #0c2a86; }
+  section { padding: 72px 0; }
+  .sec-eyebrow { display: inline-flex; align-items: center; gap: 8px; letter-spacing: .3px; }
+  .sec-eyebrow::before { content: ''; width: 22px; height: 3px; border-radius: 2px; background: var(--orange); }
+  .sec-head h2 { letter-spacing: -.2px; }
+  .feat { box-shadow: var(--shadow-s); padding: 24px; border-color: #e4ebf7; }
+  .feat:hover { box-shadow: var(--shadow-m); border-color: #cfdcf7; }
+  .feat .ic { width: 46px; height: 46px; background: linear-gradient(145deg, #e8efff, #dbe6ff); box-shadow: inset 0 0 0 1px rgba(18,60,190,.08); }
+  .new { box-shadow: var(--shadow-s); }
+  .shot .frame { border: 6px solid #0b1f4a; border-radius: 28px; box-shadow: var(--shadow-m); }
+  .step { box-shadow: var(--shadow-s); }
+  .step .n { background: linear-gradient(145deg, #123cbe, #0b1f4a); box-shadow: 0 6px 14px rgba(18,60,190,.35); }
+  .pricing { box-shadow: 0 30px 70px rgba(11,31,74,.35); background: radial-gradient(600px 260px at 90% 0%, rgba(94,140,255,.35), transparent 60%), linear-gradient(135deg, #081a40, #123cbe); }
+  .final { box-shadow: var(--shadow-m); }
+  footer { border-top: 1px solid var(--hairline); margin-top: 8px; }
+  /* gentle reveal on scroll (only when JS runs and motion is allowed) */
+  .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+  /* sticky WhatsApp bar on phones */
+  .wa-bar { display: none; }
+  @media (max-width: 759px) {
+    .wa-bar { display: flex; position: fixed; z-index: 60; inset-inline: 14px; bottom: 14px; justify-content: center; align-items: center; gap: 8px; background: #25D366; color: #fff; font-weight: 800; font-size: 16px; padding: 14px; border-radius: 999px; text-decoration: none; box-shadow: 0 12px 30px rgba(18,140,70,.45); }
+    body { padding-bottom: 84px; }
+  }
+</style>
+<meta name="robots" content="noindex">
+<style>code{direction:ltr;unicode-bidi:plaintext;display:block;background:#0b1f4a;color:#cfe0ff;border-radius:10px;padding:10px 12px;font-size:12.5px;word-break:break-all;margin:8px 0;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace}.step code{margin-top:8px}.step strong{color:var(--navy);font-weight:800}.dlcard{background:#fff;border-radius:22px;padding:22px;color:var(--ink);box-shadow:0 30px 70px rgba(3,10,35,.45)}.dlcard h3{color:var(--navy);font-size:18px;margin-bottom:10px}.dlcard ul{list-style:none}.dlcard li{padding:7px 0;border-bottom:1px solid var(--hairline);font-size:14.5px}.dlcard li:last-child{border:0}.dlcard li::before{content:"✓ ";color:#1f9d55;font-weight:800}</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="nav-brand" href="./"><img src="app-icon.webp" alt="أيقونة تطبيق حضوري"> حضوري</a>
+    <div class="nav-links"><a href="download/#steps">الخطوات</a><a href="download/#protect">الحماية</a></div>
+    <a class="nav-cta" href="https://wa.me/201003381110?text=%D8%A3%D9%86%D8%A7%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%AD%D8%B6%D9%88%D8%B1%D9%8A%20%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AD%D8%B6%D9%88%D8%B1%20%D9%88%D8%A7%D9%84%D9%85%D8%B1%D8%AA%D8%A8%D8%A7%D8%AA%D8%8C%20%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%AA%D9%83%D9%84%D9%85%20%D8%B9%D9%86%20%D8%B9%D8%B1%D8%B6%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%9F" target="_blank" rel="noopener">اطلب عرض تجريبي</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">تحميل آمن لتطبيق Android</span>
+      <h1>حمّل حضوري بأمان، وانت متأكد إنه الأصلي</h1>
+      <p class="sub">التطبيق مش على جوجل بلاي حاليًا، علشان كده عملنا طريقة تأكد بيها إن الملف جاي مننا ومتعدّلش، قبل ما يتثبت على موبايلك.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" id="dl" href="https://zeko-apks.onrender.com/hodory/apk/Hodory-0.9.55-arm64.apk">تحميل حضوري <span id="ver">0.9.55</span></a>
+        <a class="btn btn-ghost" href="download/#steps">خطوات التثبيت</a>
+      </div>
+      <div class="hero-chips">
+        <span class="chip"><b>Android</b> فقط</span>
+        <span class="chip">حوالي 98 ميجا</span>
+        <span class="chip">مفيش نسخة iPhone</span>
+        <span class="chip">لسه بيتجرب</span>
+      </div>
+    </div>
+    <div class="hero-media">
+      <div class="dlcard">
+        <h3>قبل ما تثبّت، اتأكد من الآتي</h3>
+        <ul>
+          <li>الرابط من الصفحة دي أو من GitHub الرسمي بتاعنا فقط</li>
+          <li>اسم الملف <b id="fname" dir="ltr">Hodory-0.9.55-arm64.apk</b></li>
+          <li>بصمة الملف (SHA-256) مطابقة للمكتوب تحت</li>
+          <li>مفيش حد طلب منك فلوس أو بيانات للتحميل</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="strip"><div class="wrap strip-in"><b>مفيش حاجة بتتثبت من غير موافقتك</b><span>توقيع</span><span class="dot">•</span><span>بصمة الملف</span><span class="dot">•</span><span>شاشة تثبيت أندرويد</span></div></div>
+<section id="steps">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-eyebrow">الخطوات</div><h2>تثبيت حضوري في 4 خطوات</h2></div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><b>حمّل من هنا بس</b><span>الرابط الرسمي الوحيد هو صفحة حضوري على GitHub باسم <strong dir="ltr">zekom4167-hue/hodory</strong>، وبيفتح من الزر فوق. متثبتش ملف حضوري بيجيلك على واتساب أو تيليجرام من أي حد، حتى لو اسمه نفس الاسم.</span></div>
+      <div class="step"><div class="n">2</div><b>اتأكد إن الملف سليم (30 ثانية، اختياري)</b><span>بصمة الملف لازم تطابق ده بالظبط:<code id="sha">64ccf2ddadc9427a25c3736a612c57090f573dc60d78774c8e2cc6e60d4f1129</code>على الكمبيوتر، ويندوز: <code>certutil -hashfile ملف.apk SHA256</code>ماك أو لينكس: <code>shasum -a 256 ملف.apk</code>وتوقيع التطبيق (شهادة المطوّر) لازم يكون:<code>e165eed1163bb3883e43e630360c3e83c8060bcb5f7de7a5975d60b1d0f65a15</code>بتشوفه بالأمر <strong dir="ltr">apksigner verify --print-certs</strong>. لو أي رقم مختلف، متثبتش الملف وابعتلنا.</span></div>
+      <div class="step"><div class="n">3</div><b>ثبّت التطبيق</b><span>افتح التحميل، وهيطلب منك تسمح لمتصفحك بتثبيت التطبيقات: اسمح له للمرة دي بس. لو ظهرت رسالة Play Protect إن المطوّر غير معروف، ده متوقع لأن التطبيق مش على جوجل بلاي، اتأكد من البصمة وبعدين اختار "تثبيت على أي حال". بعد التثبيت ارجع للإعدادات واقفل سماح التثبيت للمتصفح.</span></div>
+      <div class="step"><div class="n">4</div><b>التحديثات بتتأكد من نفسها</b><span>من النسخة 0.9.23 وطالع، التطبيق بيشيك على نسخة جديدة لوحده، وبيحمّلها من GitHub الرسمي، ويتأكد من توقيع ملف التحديث وبصمة الملف وتوقيع التطبيق قبل ما يسمحلك تثبّتها. لو هتثبت يدوي، نزّل النسخة الجديدة من هنا وثبّتها فوق القديمة، وبيانات شركتك بتفضل زي ما هي.</span></div>
+    </div>
+  </div>
+</section>
+<section id="protect" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-eyebrow">الحماية</div><h2>التطبيق بيطلب إيه، وبيحميك إزاي؟</h2></div>
+    <div class="feats">
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><b>الموقع والكاميرا</b><span>لبصمة الحضور بالـ GPS والسيلفي بس.</span></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><b>متابعة الموقع أثناء الشغل</b><span>اختيارية، المالك هو اللي يفعّلها، والموظف بيشوف إشعار ويوافق قبل ما تبدأ، ومن الحضور للانصراف بس.</span></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></div><b>الإشعارات</b><span>لتنبيهات الحضور والطلبات.</span></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4-4m4 4l4-4"/><path d="M5 20h14"/></svg></div><b>تثبيت التحديثات</b><span>بتتطلب بس لما تختار تحدّث التطبيق من جواه، وأندرويد هو اللي بيعرض شاشة التثبيت.</span></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><b>ملف التحديث موقّع</b><span>التطبيق مبيصدّقش أي تحديث غير الموقّع بمفتاح حضوري، وبيرفض أي ملف اتغيّر.</span></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><circle cx="12" cy="16.5" r=".6"/></svg></div><b>بصراحة</b><span>التطبيق لسه بيتجرب ومجرّبش على كل أنواع الموبايلات. لو وصلك رابط شكله مختلف، أو حد طلب منك فلوس أو بيانات، متكملش وكلمنا على واتساب.</span></div>
+    </div>
+  </div>
+</section>
+<section style="padding-top:0"><div class="wrap"><div class="final"><h2>محتاج مساعدة في التثبيت؟</h2><p>ابعتلنا على واتساب وهنساعدك، أو بلّغنا عن أي رابط مشبوه.</p><div class="row"><a class="btn btn-navy" href="https://wa.me/201003381110" target="_blank" rel="noopener">كلمنا على واتساب</a><a class="btn btn-line" href="./">الصفحة الرئيسية</a></div></div></div></section>
+
+<footer>
+  <div class="wrap">
+    الأسعار والمميزات دي المتاحة في نوفمبر 2026، وبعضها بيتطور مع كل نسخة جديدة. حسابات المرتبات والتأمينات والضرائب والبنود النظامية في التطبيق استرشادية وبتتراجع مع محاسبك أو مستشارك القانوني، وبيانات كل شركة متفصلة عن غيرها جوه التطبيق.
+    <div class="contact" style="margin:14px 0 4px"><a href="https://wa.me/201003381110" target="_blank" rel="noopener" style="display:inline-block;background:#25D366;color:#fff;font-weight:800;font-size:16px;padding:12px 22px;border-radius:999px;text-decoration:none">كلمني واتساب</a></div>
+    <div class="owner">حضوري تكنولوجي — ملكية وتطوير محمد ماجد</div>
+    <div class="owner-id"><span class="mm">MM</span><span>ENG/ MOHAMED MAGED · OWNER</span></div>
+    <div class="all-apps"><a href="https://zeko-apps.onrender.com/apps/">كل برامج محمد ماجد</a></div>
+  </div>
+</footer>
+
+<a class="wa-bar" href="https://wa.me/201003381110" target="_blank" rel="noopener">كلمني واتساب</a>
+<a class="wa-bar" href="https://wa.me/201003381110" target="_blank" rel="noopener">كلمني واتساب</a>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var els=[].slice.call(document.querySelectorAll('.feat,.step,.shot,.new,.pricing,.final,.sec-head'));
+  els.forEach(function(e){e.classList.add('reveal');});
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.12});
+  els.forEach(function(e){io.observe(e);});
+  setTimeout(function(){els.forEach(function(e){e.classList.add('in');});},4000);
+})();
+</script>
+<script>
+fetch('../latest.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){
+ if(!m||!m.url||m.url.indexOf('https://zeko-apps.onrender.com/hodory/apk/')!==0||!/^[0-9a-f]{64}$/.test(m.sha256))return;
+ document.getElementById('dl').href=m.url;document.getElementById('ver').textContent=m.version;
+ document.getElementById('sha').textContent=m.sha256;document.getElementById('fname').textContent=m.url.split('/').pop();
+}).catch(function(){});
+</script>
+</body>
+</html>

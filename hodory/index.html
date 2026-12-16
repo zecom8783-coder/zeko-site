@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<link rel="canonical" href="https://zeko-apps.onrender.com/hodory/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حضوري: نظام الحضور والمرتبات والموارد البشرية لمواقع العمل</title>
+<meta name="description" content="كل موظف بيبصم حضور من موبايله بالـ GPS وسيلفي، والمرتبات والإجازات بتتحسب على قانون العمل المصري، وانت بتتابع كل مواقعك من تطبيق واحد. عربي وإنجليزي. 80 جنيه للموظف في الشهر.">
+<meta property="og:title" content="حضوري: نظام الحضور والمرتبات والموارد البشرية لمواقع العمل">
+<meta property="og:description" content="بصمة GPS وسيلفي، مرتبات وتسويات، قسيمة مرتب بالتأمينات والضريبة، وموارد بشرية على قانون العمل المصري. عربي وإنجليزي.">
+<meta property="og:image" content="https://zeko-apps.onrender.com/hodory/hero.webp">
+<meta property="og:type" content="website">
+<link rel="icon" href="app-icon.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #3a0a14; --navy2: #a3162a; --navy3: #5a0f1c; --blue: #d32f2f; --orange: #f59e0b; --orange2: #d98606;
+    --ink: #1c2530; --ink2: #55606e; --hairline: #efdde0; --sand: #fbf6f6; --card: #ffffff;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Tajawal', system-ui, 'Segoe UI', sans-serif; background: var(--sand); color: var(--ink); line-height: 1.7; }
+  img, video { max-width: 100%; }
+  a { color: var(--navy); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+
+  /* ---------- top nav ---------- */
+  .nav { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(12px); background: rgba(255,250,250,.88); border-bottom: 1px solid var(--hairline); }
+  .nav-in { display: flex; align-items: center; gap: 14px; padding: 10px 0; }
+  .nav-brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 17px; }
+  .nav-brand img { width: 30px; height: 30px; border-radius: 8px; }
+  .nav-links { display: none; gap: 18px; margin-inline-start: 12px; }
+  .nav-links a { text-decoration: none; color: var(--ink2); font-size: 14px; font-weight: 500; }
+  .nav-links a:hover { color: var(--navy); }
+  .nav-cta { margin-inline-start: auto; background: var(--orange); color: #fff !important; text-decoration: none; font-weight: 700; font-size: 14px; border-radius: 999px; padding: 8px 16px; white-space: nowrap; }
+  .nav-cta:hover { background: var(--orange2); }
+  @media (min-width: 760px) { .nav-links { display: flex; } }
+
+  /* ---------- hero ---------- */
+  .hero { background: linear-gradient(160deg, var(--navy) 0%, var(--navy2) 62%, var(--blue) 100%); color: #fff; padding: 44px 0 52px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset-inline-end: -120px; top: -140px; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgba(232,115,26,.28), transparent 65%); }
+  .hero::after { content: ''; position: absolute; inset-inline-start: -100px; bottom: -160px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.07), transparent 65%); }
+  .hero-grid { display: grid; gap: 30px; position: relative; z-index: 1; }
+  @media (min-width: 880px) { .hero-grid { grid-template-columns: 1.05fr .95fr; align-items: center; } }
+  .eyebrow { display: inline-block; font-size: 13px; font-weight: 700; color: #ffc799; background: rgba(232,115,26,.14); border: 1px solid rgba(232,115,26,.35); border-radius: 999px; padding: 4px 14px; margin-bottom: 16px; }
+  .hero h1 { font-size: 30px; font-weight: 800; line-height: 1.5; margin-bottom: 14px; }
+  @media (min-width: 760px) { .hero h1 { font-size: 40px; } }
+  .hero .sub { color: #c9d6e8; font-size: 16px; max-width: 56ch; margin-bottom: 22px; }
+  .hero-ctas { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; padding: 13px 24px; font-weight: 700; font-size: 15px; text-decoration: none; border: 1.5px solid transparent; cursor: pointer; font-family: inherit; min-height: 50px; }
+  .btn-primary { background: var(--orange); color: #fff; }
+  .btn-primary:hover { background: var(--orange2); }
+  .btn-ghost { background: rgba(255,255,255,.08); color: #fff; border-color: rgba(255,255,255,.35); }
+  .btn-ghost:hover { background: rgba(255,255,255,.16); }
+  .hero-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { font-size: 12.5px; font-weight: 500; color: #dbe4f0; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); border-radius: 999px; padding: 5px 13px; }
+  .chip b { color: #ffc799; font-weight: 700; }
+  .hero-media { position: relative; }
+  .video-frame { background: #0d1c30; border: 1px solid rgba(255,255,255,.14); border-radius: 24px; padding: 10px; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+  .video-frame video { width: 100%; border-radius: 16px; display: block; }
+  .video-cap { text-align: center; color: #b9c6d8; font-size: 13px; margin-top: 10px; }
+
+  /* ---------- industries strip ---------- */
+  .strip { background: var(--navy3); border-top: 1px solid rgba(255,255,255,.08); padding: 14px 0; }
+  .strip-in { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center; color: #b9c6d8; font-size: 13.5px; }
+  .strip b { color: #fff; font-weight: 700; }
+  .strip .dot { color: var(--orange); }
+
+  /* ---------- sections ---------- */
+  section { padding: 52px 0; }
+  .sec-head { max-width: 640px; margin-bottom: 28px; }
+  .sec-eyebrow { color: var(--orange); font-weight: 700; font-size: 13.5px; margin-bottom: 6px; }
+  .sec-head h2 { font-size: 25px; font-weight: 800; color: var(--navy); line-height: 1.5; }
+  @media (min-width: 760px) { .sec-head h2 { font-size: 30px; } }
+  .sec-head p { color: var(--ink2); margin-top: 6px; font-size: 15.5px; }
+
+  /* ---------- feature grid ---------- */
+  .feats { display: grid; gap: 12px; }
+  @media (min-width: 640px) { .feats { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 960px) { .feats { grid-template-columns: repeat(3, 1fr); } }
+  .feat { background: var(--card); border: 1px solid var(--hairline); border-radius: var(--radius); padding: 20px; transition: transform .15s ease, box-shadow .15s ease; }
+  .feat:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(21,42,70,.09); }
+  .feat .ic { width: 42px; height: 42px; border-radius: 12px; background: rgba(163,22,42,.08); color: var(--navy2); display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+  .feat .ic svg { width: 22px; height: 22px; }
+  .feat b { display: block; font-size: 16.5px; font-weight: 800; color: var(--navy2); margin-bottom: 5px; }
+  .feat span { color: var(--ink2); font-size: 14.5px; line-height: 1.75; display: block; }
+
+  /* ---------- new strip ---------- */
+  .new { background: linear-gradient(135deg, #fdeff1, #fbe5e8); border: 1px solid #f0cdd3; border-radius: var(--radius); padding: 20px 22px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .new .tag { background: var(--orange); color: #fff; font-weight: 800; font-size: 13px; border-radius: 999px; padding: 5px 14px; white-space: nowrap; }
+  .new ul { list-style: none; display: flex; gap: 8px 18px; flex-wrap: wrap; }
+  .new li { font-size: 14.5px; font-weight: 500; color: var(--ink); }
+  .new li::before { content: '✦ '; color: var(--orange); }
+
+  /* ---------- gallery ---------- */
+  .gallery { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 16px; -webkit-overflow-scrolling: touch; }
+  .gallery::-webkit-scrollbar { height: 6px; }
+  .gallery::-webkit-scrollbar-thumb { background: #cfc9bd; border-radius: 3px; }
+  .shot { flex: 0 0 200px; scroll-snap-align: start; }
+  .shot .frame { border-radius: 20px; overflow: hidden; border: 1px solid var(--hairline); box-shadow: 0 10px 28px rgba(21,42,70,.10); background: #fff; }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot figcaption { text-align: center; font-size: 13px; color: var(--ink2); margin-top: 8px; font-weight: 500; }
+  @media (min-width: 760px) { .shot { flex-basis: 220px; } }
+  .gal-hint { text-align: center; color: var(--ink2); font-size: 12.5px; margin-top: -4px; }
+
+  /* ---------- pricing ---------- */
+  .pricing { background: linear-gradient(135deg, var(--navy), var(--navy2)); border-radius: 26px; color: #fff; padding: 34px 28px; display: grid; gap: 24px; position: relative; overflow: hidden; }
+  .pricing::after { content: ''; position: absolute; inset-inline-start: -60px; bottom: -90px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(232,115,26,.25), transparent 65%); }
+  @media (min-width: 820px) { .pricing { grid-template-columns: auto 1fr auto; align-items: center; padding: 40px 44px; } }
+  .price-num { font-size: 44px; font-weight: 800; line-height: 1.2; }
+  .price-num small { display: block; font-size: 15px; font-weight: 500; color: #b9c6d8; }
+  .price-points { list-style: none; display: grid; gap: 8px; position: relative; z-index: 1; }
+  .price-points li { color: #dbe4f0; font-size: 15px; }
+  .price-points li::before { content: '✓ '; color: var(--orange); font-weight: 800; }
+  .price-cta { position: relative; z-index: 1; }
+
+  /* ---------- steps ---------- */
+  .steps { display: grid; gap: 12px; }
+  @media (min-width: 760px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+  .step { background: var(--card); border: 1px solid var(--hairline); border-radius: var(--radius); padding: 20px; }
+  .step .n { width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+  .step b { display: block; color: var(--navy2); font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+  .step span { color: var(--ink2); font-size: 14.5px; }
+
+  /* ---------- final CTA ---------- */
+  .final { background: var(--card); border: 1px solid var(--hairline); border-radius: 26px; padding: 40px 24px; text-align: center; }
+  .final h2 { color: var(--navy); font-size: 24px; font-weight: 800; margin-bottom: 8px; }
+  .final p { color: var(--ink2); margin-bottom: 20px; }
+  .final .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-navy:hover { background: var(--navy2); }
+  .btn-line { background: #fff; color: var(--navy); border-color: var(--hairline); }
+  .btn-line:hover { background: var(--sand); }
+  .phone-line { direction: ltr; unicode-bidi: embed; }
+  .soon { text-align: center; color: var(--ink2); font-size: 13px; margin-top: 14px; }
+  .soon b { color: var(--navy); }
+
+  footer { padding: 26px 0 34px; color: var(--ink2); font-size: 13.5px; text-align: center; }
+  footer .owner { color: var(--navy); font-weight: 700; margin-top: 4px; }
+  footer .owner-id { margin-top: 12px; display: inline-flex; align-items: center; gap: 9px; direction: ltr; color: var(--navy); font-family: Inter, system-ui, sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 1.4px; }
+  footer .all-apps { margin-top: 14px; }
+  footer .all-apps a { color: var(--navy); font-weight: 700; font-size: 13.5px; text-decoration: none; border-bottom: 1px solid rgba(58,10,20,.28); padding-bottom: 1px; }
+  footer .mm { width: 28px; height: 28px; border-radius: 50%; border: 1.4px solid rgba(58,10,20,.38); background: rgba(58,10,20,.04); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; letter-spacing: -.3px; color: var(--navy); }
+
+  /* ---------- v2 polish ---------- */
+  :root { --shadow-s: 0 1px 2px rgba(58,10,20,.05), 0 6px 18px rgba(58,10,20,.06); --shadow-m: 0 2px 4px rgba(58,10,20,.06), 0 18px 44px rgba(58,10,20,.12); }
+  body { -webkit-font-smoothing: antialiased; background: #fdf7f7; }
+  .nav { background: rgba(255,255,255,.82); border-bottom: 1px solid rgba(220,228,242,.9); }
+  .nav-cta, .btn-primary { background: linear-gradient(180deg, #f59a3c, #ee7f16); box-shadow: 0 8px 20px rgba(240,138,36,.35), inset 0 1px 0 rgba(255,255,255,.35); }
+  .nav-cta:hover, .btn-primary:hover { background: linear-gradient(180deg, #f59a3c, #e3730c); transform: translateY(-1px); }
+  .btn { transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+  .btn-navy { box-shadow: 0 8px 20px rgba(58,10,20,.28); }
+  .hero { padding: 64px 0 72px; background: radial-gradient(900px 420px at 85% -10%, rgba(245,158,11,.28), transparent 60%), radial-gradient(700px 360px at 5% 110%, rgba(240,138,36,.18), transparent 60%), linear-gradient(160deg, #2a0710 0%, #8f1226 62%, #c62839 100%); }
+  .hero h1 { font-size: 34px; letter-spacing: -.2px; text-shadow: 0 2px 24px rgba(0,0,0,.25); }
+  @media (min-width: 760px) { .hero h1 { font-size: 48px; line-height: 1.45; } }
+  .hero .sub { font-size: 17px; color: #d3def0; }
+  .eyebrow { backdrop-filter: blur(6px); }
+  .chip { backdrop-filter: blur(6px); padding: 6px 14px; }
+  .video-frame { border-radius: 28px; padding: 12px; background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.04)); border: 1px solid rgba(255,255,255,.22); box-shadow: 0 40px 90px rgba(3,10,35,.55), 0 0 0 1px rgba(255,255,255,.04) inset; }
+  .strip { background: #0c2a86; }
+  section { padding: 72px 0; }
+  .sec-eyebrow { display: inline-flex; align-items: center; gap: 8px; letter-spacing: .3px; }
+  .sec-eyebrow::before { content: ''; width: 22px; height: 3px; border-radius: 2px; background: var(--orange); }
+  .sec-head h2 { letter-spacing: -.2px; }
+  .feat { box-shadow: var(--shadow-s); padding: 24px; border-color: #e4ebf7; }
+  .feat:hover { box-shadow: var(--shadow-m); border-color: #f0cdd3; }
+  .feat .ic { width: 46px; height: 46px; background: linear-gradient(145deg, #fdeaed, #f8d9de); box-shadow: inset 0 0 0 1px rgba(163,22,42,.08); }
+  .new { box-shadow: var(--shadow-s); }
+  .shot .frame { border: 6px solid #3a0a14; border-radius: 28px; box-shadow: var(--shadow-m); }
+  .step { box-shadow: var(--shadow-s); }
+  .step .n { background: linear-gradient(145deg, #a3162a, #3a0a14); box-shadow: 0 6px 14px rgba(163,22,42,.35); }
+  .pricing { box-shadow: 0 30px 70px rgba(58,10,20,.35); background: radial-gradient(600px 260px at 90% 0%, rgba(245,158,11,.28), transparent 60%), linear-gradient(135deg, #081a40, #a3162a); }
+  .final { box-shadow: var(--shadow-m); }
+  footer { border-top: 1px solid var(--hairline); margin-top: 8px; }
+  /* gentle reveal on scroll (only when JS runs and motion is allowed) */
+  .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+  /* sticky WhatsApp bar on phones */
+  .wa-bar { display: none; }
+  @media (max-width: 759px) {
+    .wa-bar { display: flex; position: fixed; z-index: 60; inset-inline: 14px; bottom: 14px; justify-content: center; align-items: center; gap: 8px; background: #25D366; color: #fff; font-weight: 800; font-size: 16px; padding: 14px; border-radius: 999px; text-decoration: none; box-shadow: 0 12px 30px rgba(18,140,70,.45); }
+    body { padding-bottom: 84px; }
+  }
+
+  /* ---------- 0.9.46 release section ---------- */
+  #new46 { background: linear-gradient(180deg, #fff 0%, var(--sand) 100%); }
+  .n46 { display: grid; gap: 26px; }
+  @media (min-width: 900px) { .n46 { grid-template-columns: 1.05fr .95fr; align-items: start; } }
+  .n46-shots { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 14px; }
+  .n46-shots .shot { flex: 0 0 176px; }
+  @media (min-width: 760px) { .n46-shots .shot { flex-basis: 190px; } }
+  .n46-list { list-style: none; display: grid; gap: 10px; margin-bottom: 18px; }
+  .n46-list li { background: #fff; border: 1px solid var(--hairline); border-radius: 14px; padding: 12px 15px; font-size: 14.5px; color: var(--ink2); line-height: 1.75; }
+  .n46-list b { color: var(--navy2); }
+  .dl46 { background: linear-gradient(135deg, var(--navy), var(--navy2)); color: #fff; border-radius: 20px; padding: 20px; }
+  .dl46 .btn { width: 100%; margin-bottom: 12px; }
+  .dl46-meta { font-size: 12.5px; color: #f1d4d8; line-height: 1.75; margin-top: 6px; }
+  .dl46-meta a { color: #ffd9a0; }
+  .dl46 .sha { display: block; word-break: break-all; font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: #fff; margin-top: 3px; }
+  .badge-free { display: inline-block; background: #ffd9a0; color: #5a1220; font-weight: 800; font-size: 13px; border-radius: 999px; padding: 3px 12px; margin-inline-start: 6px; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="nav-brand" href="#top"><img src="app-icon.webp" alt="أيقونة تطبيق حضوري"> حضوري</a>
+    <div class="nav-links">
+      <a href="#features">المميزات</a>
+      <a href="#gallery">التطبيق بالصور</a>
+      <a href="#pricing">السعر</a>
+    </div>
+    <a class="nav-cta" href="https://wa.me/201003381110?text=%D8%A3%D9%86%D8%A7%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%AD%D8%B6%D9%88%D8%B1%D9%8A%20%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AD%D8%B6%D9%88%D8%B1%20%D9%88%D8%A7%D9%84%D9%85%D8%B1%D8%AA%D8%A8%D8%A7%D8%AA%D8%8C%20%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%AA%D9%83%D9%84%D9%85%20%D8%B9%D9%86%20%D8%B9%D8%B1%D8%B6%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%9F" target="_blank" rel="noopener">اطلب عرض تجريبي</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">نظام الحضور والمرتبات والموارد البشرية لمواقع العمل</span>
+      <h1>الحضور والمرتبات وشئون الموظفين… كلها في تطبيق واحد</h1>
+      <p class="sub">كل موظف بيبصم من موبايله بالـ GPS وسيلفي، والمرتبات والإجازات والجزاءات بتتحسب لوحدها على قانون العمل المصري، وانت متابع كل مواقعك لحظة بلحظة من شاشة واحدة.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="https://wa.me/201003381110?text=%D8%A3%D9%86%D8%A7%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%AD%D8%B6%D9%88%D8%B1%D9%8A%20%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AD%D8%B6%D9%88%D8%B1%20%D9%88%D8%A7%D9%84%D9%85%D8%B1%D8%AA%D8%A8%D8%A7%D8%AA%D8%8C%20%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%AA%D9%83%D9%84%D9%85%20%D8%B9%D9%86%20%D8%B9%D8%B1%D8%B6%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%9F" target="_blank" rel="noopener">اطلب عرض تجريبي</a>
+        <a class="btn btn-ghost" href="#new46">حمّل 0.9.55</a>
+        <a class="btn btn-ghost" href="#video">شوف الفيديو</a>
+      </div>
+      <div class="hero-chips">
+        <span class="chip"><b>80 جنيه</b> للموظف / شهر</span>
+        <span class="chip"><b>شهر تجربة مجانية</b></span>
+        <span class="chip">عربي وإنجليزي</span>
+        <span class="chip">مش محتاج أجهزة بصمة</span>
+        <span class="chip">بيشتغل من غير نت</span>
+      </div>
+    </div>
+    <div class="hero-media" id="video">
+      <div class="video-frame">
+        <video src="hodory-promo.mp4" poster="hero.webp" controls playsinline preload="metadata"></video>
+      </div>
+      <p class="video-cap">شوف حضوري شغال: دقيقة واحدة تشرح كل حاجة، من كود الموظف لحد كشف المرتب.</p>
+    </div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="wrap strip-in">
+    <b>مصمم من الأول لشغل المواقع واليوميات</b>
+    <span>مقاولات</span><span class="dot">•</span>
+    <span>أمن وحراسة</span><span class="dot">•</span>
+    <span>مصانع</span><span class="dot">•</span>
+    <span>تشغيل وصيانة</span>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">المميزات</div>
+      <h2>كل اللي محتاجه في يوم الشغل، من البصمة لحد قسيمة المرتب</h2>
+    </div>
+    <div class="feats">
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+        <b>بصمة GPS وسيلفي</b>
+        <span>الموظف بيسجل حضور وانصراف من موبايله داخل نطاق الموقع اللي انت محدده بس، وصورة سيلفي مع كل تسجيل يراجعها المدير. مفيش "وصلت يا باشا" من البيت.</span>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div>
+        <b>كود شخصي وجهاز معتمد</b>
+        <span>كل موظف بيدخل بكوده الخاص على موبايله، وانت اللي بتوافق على الجهاز قبل أول تسجيل، فمفيش بصمة من جهاز غريب.</span>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <b>شيفتات وخصم تأخير تلقائي</b>
+        <span>شيفت لكل موقع ببداية ونهاية وسماحية تأخير، والتأخير بيتسجل بالدقيقة وبيتخصم لوحده من غير ما تراجع حاجة.</span>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 .5-9 6 6 0 0 0-11.5 1.5A4 4 0 0 0 7 19h10.5z"/></svg></div>
+        <b>بيشتغل من غير نت ويزامن سحابيًا</b>
+        <span>البصمة بتتسجل حتى لو النت مقطوع وبتترفع أول ما يرجع. البصمات والطلبات متزامنة على السحابة أول بأول، وإعدادات الموارد البشرية محفوظة على موبايل المدير.</span>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M8 15h4"/></svg></div>
+        <b>مرتبات وتسويات جاهزة</b>
+        <span>تسوية أسبوعية وكشف مرتب شهري لكل موقع، بيحسب الإضافي والسلف والجزاءات وخصومات التأخير لوحده، وبيتصدّر PDF وExcel وCSV.</span>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/></svg></div>
+        <b>قسيمة مرتب بالتأمينات والضريبة</b>
+        <span>قسيمة شهرية لكل موظف فيها المستحقات والاستقطاعات: تأمينات اجتماعية وضريبة مرتبات محسوبين بشكل استرشادي على قانون العمل المصري، تراجعها مع محاسبك قبل الاعتماد.</span>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <b>موارد بشرية على قانون العمل</b>
+        <span>7 أنواع إجازات بأرصدة وسجل لكل تعديل، سجل جزاءات تأديبية، عقود وتنبيهات انتهاء مستندات، وحسابات نظامية استرشادية تراجعها مع المختص، وصلاحية HR-admin بتتحدد لكل شخص.</span>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/></svg></div>
+        <b>جروبات ورسايل الموظفين</b>
+        <span>جروبات للشركة كلها وشئون الموظفين وكل موقع، وصندوق رسايل موظفين للمدير يرد منه على أي استفسار، فالتواصل كله جوه التطبيق.</span>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.6L18 9.2l-4.3 1.6L12 15.5l-1.7-4.7L6 9.2l4.3-1.6z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
+        <b>مساعد حضوري الذكي</b>
+        <span>مساعد بالذكاء الاصطناعي بيرد على سؤال الموظف عن رصيد إجازاته وخصوماته ومرتبه في ثواني، وبيساعد المدير في المتابعة اليومية.</span>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 4 5.7 4 9s-1.5 6.5-4 9c-2.5-2.5-4-5.7-4-9s1.5-6.5 4-9z"/></svg></div>
+        <b>عربي وإنجليزي بالكامل</b>
+        <span>كل شاشة شغالة باللغتين، والاتجاه والخطوط بيتظبطوا حسب اللغة المختارة، فالموظف والمدير كل واحد يشتغل باللغة اللي مرتاح بيها.</span>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.5 14.6c2.5.1 4.3 1.5 4.9 4"/></svg></div>
+        <b>شركاء بصلاحيات مضبوطة</b>
+        <span>ضيف شريك في الإدارة بكود انضمام بيشتغل مرة واحدة، يشوف الحضور والموظفين والأجور بصلاحيات المالك، واسمه ودوره ظاهرين فوق، وسحب الصلاحية بضغطة في أي وقت.</span>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6"/></svg></div>
+        <b>قفل التطبيق بالبصمة</b>
+        <span>قفل إضافي ببصمة الموبايل عند فتح التطبيق، فبيانات شركتك ومرتبات موظفينك محدش يفتحها غيرك.</span>
+      </div>
+    </div>
+
+    <div class="new" style="margin-top:16px">
+      <span class="tag">وصل حديثًا</span>
+      <ul>
+        <li>الشركاء بكود انضمام</li>
+        <li>المساعد الذكي</li>
+        <li>جروبات الشركة والمواقع</li>
+        <li>قفل التطبيق بالبصمة</li>
+        <li>الواجهة الزرقاء الجديدة</li>
+        <li>الإنجليزية الكاملة</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" style="background:#fff;border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">التطبيق بالصور</div>
+      <h2>شوف حضوري من جواه</h2>
+      <p>لقطات من نسخ تجريبية ببيانات افتراضية للعرض، بالعربي.</p>
+    </div>
+    <div class="gallery">
+      <figure class="shot"><div class="frame"><img src="g1-dashboard.webp" alt="لوحة حضوري الرئيسية وفيها ملخص الحضور واسم المالك والشريك" loading="lazy"></div><figcaption>الرئيسية: يومك في صورة</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="g2-assistant.webp" alt="المساعد الذكي في حضوري بيرد على أسئلة الموظف عن رصيد الإجازات والخصومات" loading="lazy"></div><figcaption>المساعد الذكي بيرد في ثواني</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="g3-rooms.webp" alt="جروبات حضوري: الشركة كلها وشئون الموظفين وموقع برج السلام" loading="lazy"></div><figcaption>جروبات للشركة والمواقع</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="g4-roomchat.webp" alt="جروب شئون الموظفين في حضوري ومحادثة بين موظف والإدارة" loading="lazy"></div><figcaption>جروب شئون الموظفين شغال</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="g5-requests.webp" alt="شاشة الطلبات في حضوري: إضافي وإجازة وعمل من المنزل بموافقة أو رفض بضغطة" loading="lazy"></div><figcaption>الطلبات: وافق أو ارفض بضغطة</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="g6-employees.webp" alt="قائمة الموظفين في حضوري بالأجور اليومية والأفاتار الجديدة" loading="lazy"></div><figcaption>الموظفين وأجورهم اليومية</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="g7-payslip.webp" alt="قسيمة المرتب الشهرية في حضوري وفيها التأمينات الاجتماعية وضريبة المرتبات وصافي المرتب" loading="lazy"></div><figcaption>قسيمة المرتب بالتأمينات والضريبة</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="g8-hrhub.webp" alt="بوابة الموارد البشرية في حضوري على قانون العمل المصري" loading="lazy"></div><figcaption>الموارد البشرية وقانون العمل</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="g9-payroll.webp" alt="التسوية الأسبوعية للأجور في حضوري بالإضافي والسلف والجزاءات والصافي" loading="lazy"></div><figcaption>التسوية الأسبوعية للأجور</figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="g10-more.webp" alt="شاشة المزيد في حضوري: اللغة عربي وإنجليزي والشركة والسحابة والجروبات" loading="lazy"></div><figcaption>اللغة والإعدادات والشركاء</figcaption></figure>
+    </div>
+    <p class="gal-hint">اسحب عشان تشوف باقي الشاشات ←</p>
+  </div>
+</section>
+
+<section id="new46">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">الإصدار الجديد</div>
+      <h2>حضوري 0.9.55: أحدث نسخة، وأهم اللي اتغير من 0.9.50</h2>
+      <p>الصور دي من نسخة تجريبية ببيانات افتراضية للعرض، مش بيانات شركة حقيقية.</p>
+    </div>
+    <div class="n46">
+      <div class="n46-shots">
+        <figure class="shot"><div class="frame"><img src="n46-dashboard.webp" alt="لوحة تحكم المدير في حضوري 0.9.46 مع ملخص النهارده (بيانات تجريبية)" loading="lazy"></div><figcaption>ملخص النهارده للمدير</figcaption></figure>
+        <figure class="shot"><div class="frame"><img src="n46-employee.webp" alt="الشاشة الرئيسية للموظف في حضوري 0.9.46 (بيانات تجريبية)" loading="lazy"></div><figcaption>الشاشة الرئيسية للموظف</figcaption></figure>
+        <figure class="shot"><div class="frame"><img src="n46-inquiries.webp" alt="شاشة الاستفسارات في حضوري 0.9.46 (بيانات تجريبية)" loading="lazy"></div><figcaption>الاستفسارات والتقارير</figcaption></figure>
+      </div>
+      <div class="n46-info">
+        <ul class="n46-list"><li><b>قراءة الرسائل (0.9.52):</b> في شات الغرفة بيظهر مين قرأ الرسايل، والرسالة بتتعلّم مقروءة أول ما تفتح الغرفة.</li><li><b>شيفتات المواقع والموظفين (0.9.52):</b> تحدد شيفت لكل موقع ولكل موظف، والتطبيق يحسب التأخير على أساسه.</li><li><b>الأسعار جوه التطبيق (0.9.53):</b> صفحة اشتراك فيها السعر لكل موظف وأول شهر مجاني، والسعر بيتحدّث من غير تحديث للتطبيق.</li><li><b>اسم واحد واضح (0.9.54 و0.9.55):</b> «محمد ماجد، مالك ومطوّر» على شاشة البداية وصفحة «عن حضوري»، وشيلنا أي «قريبًا» لميزة بقت موجودة.</li>
+          <li><b>ملخص النهارده للمدير:</b> مين حضر، مين اتأخر، مين لسه ما بصمش، مين في إجازة، وكام طلب مستني قرارك.</li>
+          <li><b>شاشة موظف جديدة:</b> بصمة كبيرة، أوقات الحضور والانصراف، ملخص الشهر، ورصيد الإجازات بالأنواع.</li>
+          <li><b>الاستفسارات:</b> ست تقارير من بيانات الموظف نفسه: الحضور، الغياب، التأخير، الإضافي، الإجازات، الطلبات.</li>
+          <li><b>مساعد حضوري:</b> بيجاوب بأرقام الموظف الحقيقية (التأخير، الإضافي، الإجازات) ويكتب تاريخ آخر تحديث للبيانات.</li>
+          <li><b>إشعارات بنغمة هادئة</b> وزرار لتجربة الصوت، مع تنبيه لو قناة الإشعارات مقفولة في الموبايل.</li>
+          <li><b>رسائل خطأ بالعربي (0.9.47 إلى 0.9.49):</b> أي مشكلة في النت أو السيرفر أو الكاميرا أو الموقع بتتشرح بالعربي، ولو المزامنة فشلت دوس على أيقونتها تعرف السبب.</li>
+          <li><b>رسائل أوضح للموقع:</b> لو الـ GPS مقفول أو الإشارة ضعيفة بيقولك السبب بدل ما يقولك إنك بعيد.</li>
+        </ul>
+        <div class="dl46">
+          <a class="btn btn-primary" href="https://zeko-apks.onrender.com/hodory/apk/Hodory-0.9.55-arm64.apk" rel="noopener">حمّل حضوري 0.9.55 للأندرويد</a>
+          <p class="dl46-meta"><b>نسخة تجريبية (Test):</b> التطبيق لسه في مرحلة التجربة، والصور والأرقام في الصفحة دي بيانات افتراضية للعرض.</p>
+          <p class="dl46-meta">ملف APK بحجم 98 ميجا لأجهزة أندرويد 64-بت. نسخة للتثبيت اليدوي، وبتتثبت فوق النسخة القديمة من غير ما تفقد بياناتك.</p>
+          <p class="dl46-meta">بصمة الملف (SHA-256) للتأكد إنه سليم:<br><span dir="ltr" class="sha">64ccf2ddadc9427a25c3736a612c57090f573dc60d78774c8e2cc6e60d4f1129</span></p>
+          <p class="dl46-meta">محتاج تفاصيل الأمان وخطوات التثبيت؟ <a href="download/">صفحة التحميل الآمن</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="pricing">
+      <div class="price-num">80 جنيه<small>للموظف في الشهر <span class="badge-free">أول شهر مجانًا</span></small></div>
+      <ul class="price-points">
+        <li>شهر كامل تجربة مجانية قبل أي دفع</li>
+        <li>الفرق الصغيرة مجانًا</li>
+        <li>من غير أي أجهزة أو تركيب: موبايلات موظفينك بتكفي</li>
+        <li>الدفع: تحويل بنكي أو فودافون كاش أو انستاباي</li>
+        <li>ابدأ بموقع واحد، وزوّد باقي مواقعك بنفس الحساب</li>
+      </ul>
+      <div class="price-cta">
+        <a class="btn btn-primary" href="https://wa.me/201003381110?text=%D8%A3%D9%86%D8%A7%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%AD%D8%B6%D9%88%D8%B1%D9%8A%20%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AD%D8%B6%D9%88%D8%B1%20%D9%88%D8%A7%D9%84%D9%85%D8%B1%D8%AA%D8%A8%D8%A7%D8%AA%D8%8C%20%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%AA%D9%83%D9%84%D9%85%20%D8%B9%D9%86%20%D8%B9%D8%B1%D8%B6%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%9F" target="_blank" rel="noopener">اطلب عرض تجريبي</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">البداية</div>
+      <h2>تبدأ إزاي؟</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><b>اطلب عرضًا تجريبيًا</b><span>رسالة واتساب واحدة، ونجهزلك عرض تجريبي ببيانات افتراضية تشوف بيه كل المميزات شغالة.</span></div>
+      <div class="step"><div class="n">2</div><b>سجّل شركتك وموظفينك</b><span>التسجيل والإعداد بيتموا أونلاين في نفس اليوم، من غير أي زيارات أو تركيب.</span></div>
+      <div class="step"><div class="n">3</div><b>ابدأ المتابعة</b><span>الحضور والتأخير والمرتبات والطلبات قدامك لحظة بلحظة، لكل مواقعك.</span></div>
+    </div>
+    <p class="soon">قريبًا: <b>الوضع الليلي</b> لراحة عينيك في الشغل بالليل.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="final">
+      <h2>اطلب عرضك التجريبي دلوقتي</h2>
+      <p>ابعتلنا على واتساب وهنرد عليك ونجهزلك عرض تجريبي ببيانات افتراضية.</p>
+      <div class="row">
+        <a class="btn btn-navy" href="https://wa.me/201003381110?text=%D8%A3%D9%86%D8%A7%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%AD%D8%B6%D9%88%D8%B1%D9%8A%20%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AD%D8%B6%D9%88%D8%B1%20%D9%88%D8%A7%D9%84%D9%85%D8%B1%D8%AA%D8%A8%D8%A7%D8%AA%D8%8C%20%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%AA%D9%83%D9%84%D9%85%20%D8%B9%D9%86%20%D8%B9%D8%B1%D8%B6%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%9F" target="_blank" rel="noopener">كلمنا على واتساب</a>
+        <a class="btn btn-line" href="download/">حمّل التطبيق بأمان (Android)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    الأسعار والمميزات دي المتاحة في ديسمبر 2026، وبعضها بيتطور مع كل نسخة جديدة. حسابات المرتبات والتأمينات والضرائب والبنود النظامية في التطبيق استرشادية وبتتراجع مع محاسبك أو مستشارك القانوني، وبيانات كل شركة متفصلة عن غيرها جوه التطبيق.
+    <div class="contact" style="margin:14px 0 4px"><a href="https://wa.me/201003381110" target="_blank" rel="noopener" style="display:inline-block;background:#25D366;color:#fff;font-weight:800;font-size:16px;padding:12px 22px;border-radius:999px;text-decoration:none">كلمني واتساب</a></div>
+    <div class="owner">حضوري تكنولوجي — ملكية وتطوير محمد ماجد</div>
+    <div class="owner-id"><span class="mm">MM</span><span>ENG/ MOHAMED MAGED · OWNER</span></div>
+    <div class="all-apps"><a href="https://zeko-apps.onrender.com/apps/">كل برامج محمد ماجد</a></div>
+  </div>
+</footer>
+
+<a class="wa-bar" href="https://wa.me/201003381110" target="_blank" rel="noopener">كلمني واتساب</a>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var els=[].slice.call(document.querySelectorAll('.feat,.step,.shot,.new,.pricing,.final,.sec-head'));
+  els.forEach(function(e){e.classList.add('reveal');});
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.12});
+  els.forEach(function(e){io.observe(e);});
+  setTimeout(function(){els.forEach(function(e){e.classList.add('in');});},4000);
+})();
+</script>
+</body>
+</html>

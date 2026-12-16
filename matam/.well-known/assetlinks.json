@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.matam.app",
+        "sha256_cert_fingerprints": ["AF:0D:F6:67:2F:6E:38:77:67:C3:56:44:C8:56:18:03:AA:B8:D5:66:F6:A2:AE:DB:BE:80:F7:F9:ED:21:95:D6"]
+      }
+    }]

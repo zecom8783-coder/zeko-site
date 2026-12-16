@@ -1,0 +1,28 @@
+// ترجمة قصيرة: جمل عربي تتترجم إيطالي
+window.TRANS=[
+{lv:"A1",ar:"أنا ساكن في القاهرة",it:["abito al cairo","vivo al cairo"],h:"abito / vivo + al Cairo"},
+{lv:"A1",ar:"اسمي محمد",it:["mi chiamo mohamed","il mio nome e mohamed"],h:"mi chiamo + الاسم"},
+{lv:"A1",ar:"أنا من مصر",it:["sono dall'egitto","sono egiziano","vengo dall'egitto"],h:"sono di / da + البلد"},
+{lv:"A1",ar:"عندي أخت",it:["ho una sorella"],h:"avere: ho"},
+{lv:"A1",ar:"الجو حر النهاردة",it:["oggi fa caldo","fa caldo oggi"],h:"fa caldo = الجو حر"},
+{lv:"A1",ar:"أنا بحب القهوة",it:["mi piace il caffe","amo il caffe"],h:"mi piace + المفرد"},
+{lv:"A1",ar:"فين الحمام؟",it:["dov'e il bagno","dove e il bagno"],h:"dov'è = فين"},
+{lv:"A1",ar:"الحساب لو سمحت",it:["il conto per favore"],h:"il conto = الحساب"},
+{lv:"A2",ar:"بصحى الساعة سبعة",it:["mi sveglio alle sette"],h:"svegliarsi انعكاسي"},
+{lv:"A2",ar:"بروح الشغل بالعربية",it:["vado al lavoro in macchina","vado a lavoro in macchina"],h:"in macchina = بالعربية"},
+{lv:"A2",ar:"أنا بطبخ النهاردة",it:["cucino oggi","oggi cucino"],h:"cucinare"},
+{lv:"A2",ar:"هي بتحب تقرا",it:["le piace leggere","a lei piace leggere"],h:"le piace + مصدر"},
+{lv:"A2",ar:"الأوضة صغيرة بس نضيفة",it:["la stanza e piccola ma pulita"],h:"ma = لكن"},
+{lv:"A2",ar:"أنا تعبان شوية",it:["sono un po' stanco"],h:"un po' = شوية"},
+{lv:"A2",ar:"بنسى المفاتيح دايمًا",it:["dimentico sempre le chiavi","dimentico le chiavi sempre"],h:"sempre = دايمًا"},
+{lv:"B1",ar:"امبارح رحت السينما",it:["ieri sono andato al cinema"],h:"passato prossimo مع essere"},
+{lv:"B1",ar:"أنا لسه ما خلصتش الشغل",it:["non ho ancora finito il lavoro"],h:"non... ancora"},
+{lv:"B1",ar:"لما كنت صغير كنت بلعب كورة",it:["quando ero piccolo giocavo a calcio"],h:"imperfetto للحكي"},
+{lv:"B1",ar:"هو قال إنه هيتأخر",it:["ha detto che sarebbe arrivato tardi","ha detto che arrivera tardi"],h:"الكلام المنقول"},
+{lv:"B1",ar:"لو عندك وقت تعالى معايا",it:["se hai tempo vieni con me","se hai tempo vieni con me"],h:"se + presente"},
+{lv:"B1",ar:"أنا محتاج أتعلم أسرع",it:["devo imparare piu velocemente","devo imparare piu in fretta"],h:"dovere + مصدر"},
+{lv:"B1",ar:"الفندق قريب من المحطة",it:["l'hotel e vicino alla stazione"],h:"vicino a = قريب من"},
+{lv:"A2",ar:"ممكن تفتح الشباك؟",it:["puoi aprire la finestra","potresti aprire la finestra"],h:"potere للطلب"},
+{lv:"B1",ar:"أنا بستنى الأتوبيس",it:["sto aspettando l'autobus","aspetto l'autobus"],h:"stare + gerundio"},
+{lv:"B1",ar:"الدرس ده أصعب من اللي قبله",it:["questa lezione e piu difficile della precedente","questa lezione e piu difficile di quella prima"],h:"più difficile di = أصعب من"}
+];

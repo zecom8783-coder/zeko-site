@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /programmer-tools/owner.html
+Disallow: /zeko-translator-4a867b39/owner.html
+
+Sitemap: https://zeko-apps.onrender.com/sitemap.xml

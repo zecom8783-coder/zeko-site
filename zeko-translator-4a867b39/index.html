@@ -1,0 +1,122 @@
+<!doctype html><html lang="ar" dir="rtl"><head>
+<link rel="canonical" href="https://zeko-apps.onrender.com/zeko-translator-4a867b39/">
+<meta name="description" content="Zeko Translator — an app by Mohamed Maged, published on the Zeko Store."><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0e1330"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://translate.googleapis.com" crossorigin><link rel="dns-prefetch" href="https://translate.googleapis.com"><link rel="preconnect" href="https://api.mymemory.translated.net" crossorigin><link rel="dns-prefetch" href="https://api.mymemory.translated.net"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><title>Zeko Translator</title>
+<style>
+:root{--bg:#0e1330;--card:#171e47;--line:#2b3570;--txt:#f4f6ff;--mut:#a5b0e0;--acc:#6c7bff;--acc2:#27e0c6;--err:#ffb454}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#26307a 0,#0e1330 60%);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh}
+.wrap{max-width:640px;margin:auto;padding:14px 14px 30px}
+.hd{display:flex;align-items:center;gap:12px;padding:6px 2px 14px}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-weight:800;font-size:22px;color:#0e1330;font-family:Arial,sans-serif}
+.hd h1{font-size:20px;margin:0;font-family:Arial,sans-serif;letter-spacing:.5px}.hd small{color:var(--mut);display:block;font-size:12px}
+.sp{flex:1}.chip{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer}
+.bar{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+select{flex:1;min-width:0;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:15px}
+.swap{flex:0 0 46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--acc2);font-size:20px;cursor:pointer}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:12px}
+textarea{width:100%;min-height:160px;max-height:400px;background:transparent;border:0;outline:0;color:var(--txt);font-size:calc(19px*var(--fs,1));resize:none;font-family:inherit;line-height:1.6;transition:height .15s ease}
+.out{min-height:100px;font-size:21px;line-height:1.75;white-space:pre-wrap;word-break:break-word}
+.ph{color:#93a0d8}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.btn{border:1px solid var(--line);background:#1f2860;color:var(--txt);border-radius:12px;padding:9px 13px;font-size:14px;cursor:pointer}
+.btn.pri{background:linear-gradient(135deg,var(--acc),#4e5fe0);border:0}
+.btn.rec{background:#c0392b;border:0}
+.meta{color:var(--mut);font-size:12.5px;margin-top:6px;min-height:16px;line-height:1.6}.altp{color:var(--acc2);cursor:pointer;text-decoration:underline}
+.hd{position:sticky;top:0;z-index:10;background:rgba(14,19,48,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:0 0 16px 16px;padding-top:10px}
+.btn{transition:transform .08s ease,box-shadow .2s ease}
+.btn:active{transform:scale(.96)}
+.btn.danger{background:#c0392b;border:0}
+.btn.rec,.btn.live{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(192,57,43,.55)}50%{box-shadow:0 0 0 12px rgba(192,57,43,0)}}
+.cmsg{position:relative;max-width:88%;padding:10px 38px 10px 14px;border-radius:18px;margin:8px 0;animation:pop .18s ease-out}
+[dir="rtl"] .cmsg{padding:10px 14px 10px 38px}
+.cmsg.me{margin-inline-start:auto;background:linear-gradient(135deg,var(--acc),#4e5fe0);border-bottom-inline-end-radius:6px}
+.cmsg.them{margin-inline-end:auto;background:#1f2860;border:1px solid var(--line);border-bottom-inline-start-radius:6px}
+.cmsg .cwho{font-size:11px;color:var(--mut);margin-bottom:3px}
+.cmsg .cb{font-size:17px;line-height:1.55}
+.cmsg .co{font-size:12px;color:var(--mut);margin-top:4px}
+.cmsg .creplay{position:absolute;top:8px;inset-inline-end:8px;background:transparent;border:0;font-size:15px;cursor:pointer;opacity:.85;padding:2px}
+.ph{font-size:13px;padding:7px 10px}.hist{position:relative}.hist .del{position:absolute;top:8px;inset-inline-end:4px;background:transparent;border:0;color:var(--mut);cursor:pointer;font-size:13px;padding:2px 6px}.hist .hpin{position:absolute;top:8px;inset-inline-end:26px;background:transparent;border:0;color:var(--acc2);cursor:pointer;font-size:14px;padding:2px 6px}#hsearch,#psearch{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;color:var(--txt);margin-bottom:8px;font-size:14px;font-family:inherit}
+.fadein{animation:pop .18s ease-out}
+.out,.cmsg .cb{unicode-bidi:plaintext}
+@media print{.hd,.row,.chip,.meta,textarea,.box .title{display:none!important}body{background:#fff;color:#000}.box{border:1px solid #999;page-break-inside:avoid}}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.box{box-shadow:0 6px 24px rgba(0,0,0,.25)}
+select:focus,.btn:focus-visible,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+.warn{background:#3a2c12;border:1px solid #6b4f1c;color:#ffd699;border-radius:12px;padding:10px;font-size:13px;margin-bottom:12px}
+.warn.ok{background:#0f3129;border-color:#1e6b5e;color:#b8f5e6}
+.hide{display:none}
+.hist{padding:8px 0;border-top:1px solid var(--line);cursor:pointer}.hist:first-child{border-top:0}.hist .a{font-size:14px;color:var(--mut)}.hist .b{font-size:16px}
+.ft{text-align:center;color:var(--mut);font-size:12px;margin-top:18px;line-height:1.9;direction:ltr}
+.ft a{color:#7fe7ff}
+[data-theme="light"]{--bg:#eef1ff;--card:#ffffff;--line:#d3daff;--txt:#141b42;--mut:#5b6795;--acc:#5b6cf0;--acc2:#0e9e8a}
+[data-theme="light"] body{background:radial-gradient(1200px 600px at 80% -10%,#dde3ff 0,#eef1ff 60%)}
+[data-theme="light"] .hd{background:rgba(238,241,255,.8)}
+[data-theme="light"] .btn{background:#e6eaff}
+[data-theme="light"] .btn.pri{background:linear-gradient(135deg,var(--acc),#4450d8);color:#fff}
+[data-theme="light"] .cmsg.me{color:#fff}
+[data-theme="light"] .cmsg.them{background:#e6eaff;color:#141b42}
+[data-theme="light"] .warn{background:#fff3d6;border-color:#e5c877;color:#7a5b12}
+[data-theme="light"] .box{box-shadow:0 4px 18px rgba(90,100,180,.12)}
+[data-theme="light"] .ph{color:#98a0c8}
+.title{font-size:13px;color:var(--mut);margin:0 2px 6px}
+.setrow{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.setrow label{font-size:14px;color:var(--txt);min-width:110px}
+.setrow select{flex:1}
+input[type=range]{flex:1;accent-color:var(--acc)}
+.rv{font-size:13px;color:var(--acc2);min-width:44px;text-align:center}
+body{font-size:calc(16px*var(--fs,1))}
+textarea{font-size:calc(19px*var(--fs,1))}
+.out{font-size:calc(21px*var(--fs,1))}
+.cmsg .cb{font-size:calc(17px*var(--fs,1))}
+.hist .b{font-size:calc(16px*var(--fs,1))}
+.svc{font-size:13px;margin-top:4px}
+.svc .ok{color:var(--acc2)}
+.svc .bad{color:var(--err)}
+.gin{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;color:var(--txt);font-size:14px;font-family:inherit}
+.nav5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.nav5 .btn{padding:9px 3px;font-size:12.5px;white-space:nowrap;text-align:center}#ver{color:#a5b0e0;font-size:11px;margin-top:2px}
+</style></head><body><div class="wrap">
+<div class="hd"><div class="logo">Z</div><div><h1>Zeko Translator</h1><small id="tag">ترجمة فورية لأي مكان في العالم</small></div><div class="sp"></div><button class="chip" id="ui" aria-label="language of the interface">EN</button></div>
+<div class="row nav5" style="margin:0 0 12px"><button class="btn" id="mConv">💬 <span data-t="mConv">محادثة</span></button><button class="btn" id="mText">✍️ <span data-t="mText">نص</span></button><button class="btn" id="mCam">📷 <span data-t="mCam">كاميرا</span></button><button class="btn" id="mPlan"><span data-t="mPlan">خطتي</span></button><button class="btn" id="mSet">⚙️ <span data-t="mSet">إعدادات</span></button></div>
+<div class="row" style="margin:0 0 6px"><a id="apkDl" class="btn" href="https://zeko-apks.onrender.com/zeko-translator-4a867b39/download/Zeko-latest.apk" download style="flex:1;text-align:center;text-decoration:none;background:linear-gradient(135deg,var(--acc2),#12b39a);border:0;color:#08122c;font-weight:700;font-size:15px;padding:13px 14px;border-radius:14px;display:block"><span id="apkLbl">⬇️ حمّل نسخة الأندرويد —</span> <span id="apkVer">2.96.0</span></a></div><div class="meta" id="apkNote" style="text-align:center;margin:0 0 12px">دايمًا آخر إصدار — بيتحدّث مع كل نسخة</div>
+<div class="warn hide" id="warn" role="status" aria-live="polite"></div>
+<div class="row" id="pairs" style="margin:0 0 8px"></div>
+<div class="bar"><select id="from" aria-label="from"></select><button class="swap" id="swap" aria-label="swap languages">⇄</button><select id="to" aria-label="to"></select></div>
+<div class="bar" style="margin-top:-4px"><select id="dFrom" class="hide" aria-label="dialect from"></select><select id="tone" aria-label="tone"></select><select id="dTo" class="hide" aria-label="dialect to"></select></div><div class="meta" id="toneNote" style="margin:-6px 2px 10px"></div>
+<div id="camMode" class="hide"><div class="meta" style="margin-bottom:8px" data-t="camNote">القراءة على موبايلك، وأول مرة لكل لغة بتحمّل بياناتها. أحسن نتيجة مع النص المطبوع مش الخط اليدوي.</div><input type="file" id="camFile" accept="image/*" capture="environment" style="display:none"><div class="row" style="margin:0 0 10px"><button class="btn pri" id="camPick" style="flex:1;padding:16px;font-size:16px">📷 <span data-t="camPick">صوّر أو ارفع صورة</span></button></div><img id="camImg" style="max-width:100%;border-radius:14px;display:none;margin-bottom:8px;transition:transform .2s"><div class="meta" id="camSt" aria-live="polite"></div><div id="camEd" class="hide"><textarea id="camText" dir="auto" style="min-height:110px;font-size:16px"></textarea><div class="row"><button class="btn" id="camRot">🔄 <span data-t="camRot">لف الصورة</span></button><select id="camLang" style="flex:1;min-width:120px"></select><button class="btn pri" id="camGo">➜ <span data-t="camGo">ترجم النص ده</span></button></div></div></div>
+<div id="setMode" class="hide">
+<div class="box">
+<div class="setrow"><label data-t="setFs">حجم الخط</label><select id="fsSel"><option value="0.85" data-t="fsS">صغير</option><option value="1" data-t="fsM">عادي</option><option value="1.2" data-t="fsL">كبير</option><option value="1.4" data-t="fsXL">أكبر</option></select></div>
+<div class="setrow"><label data-t="setTheme">المظهر</label><select id="thSel"><option value="dark" data-t="thD">داكن</option><option value="light" data-t="thL">فاتح</option><option value="auto" data-t="thA">تلقائي</option></select></div>
+<div class="setrow"><label id="rateLbl" data-t="setRate">سرعة الصوت</label><input type="range" id="rateR" min="0.5" max="2" step="0.1" value="1"><span class="rv" id="rateV">1x</span></div>
+<div class="setrow"><label data-t="conf">ثقة الترجمة</label><select id="confSel"><option value="off" data-t="confOff">مقفولة</option><option value="on" data-t="confOn">شغالة</option></select></div><div class="setrow"><label data-t="setVoice">صوت اللغة المختارة</label><select id="voiceSel"></select></div>
+</div>
+<p class="title" data-t="svcTitle">حالة الخدمات المجانية</p>
+<div class="box"><div class="row" style="margin:0 0 6px"><button class="btn pri" id="svcTest" style="flex:1" data-t="svcTest">افحص الخدمات</button></div><div id="svcOut" class="meta"></div></div>
+<p class="title" data-t="glossTitle">قاموسك الشخصي</p>
+<div class="box"><div class="setrow" style="margin-bottom:8px"><input class="gin" id="gA" dir="auto" placeholder="الكلمة أو الاسم"><input class="gin" id="gB" dir="auto" placeholder="الترجمة اللي عايزها"><button class="btn pri" id="gAdd" data-t="gAdd">＋ ضيف</button></div><div id="gList"></div></div>
+<p class="title" data-t="bkTitle">نسخة احتياطية</p>
+<div class="box"><div class="row" style="margin:0"><button class="btn" id="bkOut" data-t="bkOut">صدّر نسخة</button><button class="btn" id="bkIn" data-t="bkIn">استورد نسخة</button></div><input type="file" id="bkFile" accept="application/json,.json" style="display:none"><div class="meta" id="bkSt"></div></div>
+<p class="title" data-t="diagTitle">تشخيص التطبيق</p>
+<div class="box"><div id="diagOut" class="meta"></div><div class="row" style="margin:6px 0 0"><button class="btn" id="diagRun" data-t="diagRun">افحص</button><button class="btn" id="cacheClr" data-t="cacheClr">امسح الكاش بس</button></div></div>
+<p class="title" data-t="keysTitle">اختصارات الكيبورد</p>
+<div class="box"><div id="keysBox"></div></div>
+<p class="title" data-t="statTitle">إحصائيات الخدمات</p>
+<div class="box"><div id="statOut" class="meta"></div><div class="row" style="margin:6px 0 0"><button class="btn" id="statClr" data-t="statClr">صفّر</button></div></div>
+<p class="title" data-t="dataTitle">بياناتك على الموبايل ده</p>
+<div class="box"><div class="row" style="margin:0"><button class="btn" id="clrHist" data-t="clrHist">مسح السجل</button><button class="btn" id="clrFavs" data-t="clrFavs">مسح المحفوظات</button><button class="btn danger" id="clrAll" data-t="clrAll">مسح كل حاجة</button><button class="btn hide" id="inst" data-t="inst">ثبّت التطبيق</button></div></div>
+</div>
+<div id="planMode" class="hide"></div>
+<div id="textMode"><div class="box"><textarea id="src" dir="auto" aria-label="text to translate" placeholder="اكتب أو الصق النص هنا…" autocapitalize="off"></textarea>
+<div class="row"><button class="btn" id="mic">🎙 <span data-t="mic">تكلّم</span></button><button class="btn" id="hf">🔁 <span data-t="handsFree">سماع متواصل</span></button><button class="btn" id="saySrc">🔊 <span data-t="saySrc">اسمع</span></button><button class="btn" id="cpSrc">⧉ <span data-t="copy">نسخ</span></button><button class="btn" id="clr">✕ <span data-t="clear">مسح</span></button><button class="btn" id="expand">⤢ <span data-t="expand">وسّع</span></button></div><div class="meta" id="detected"></div><div class="meta" id="cnt"></div></div>
+<div class="box"><div class="out ph" id="out" dir="auto" aria-live="polite">الترجمة هتظهر هنا</div>
+<div class="row"><button class="btn pri" id="say">🔊 <span data-t="speak">انطق</span></button><button class="btn" id="copy">⧉ <span data-t="copy">نسخ</span></button><button class="btn" id="share">↗ <span data-t="share">مشاركة</span></button><button class="btn" id="img">🖼 <span data-t="asImg">صورة</span></button><button class="btn" id="fav">⭐ <span data-t="star">احفظ</span></button></div><div class="meta" id="speed"></div><div class="meta" id="rm" dir="ltr" style="color:var(--acc2);cursor:pointer" title=""></div><div class="meta" id="conf"></div><div class="meta" id="ostat"></div><div class="meta" id="swapHint"></div><div class="meta" id="dict" dir="auto" style="line-height:1.8"></div><div class="meta" id="alts" dir="auto"></div></div>
+</div>
+<div id="convMode" class="hide"><div class="meta" id="convHelp" style="margin-bottom:8px"></div><div class="row" style="margin:0 0 10px"><button class="btn danger" id="spkA" style="flex:1;padding:16px;font-size:16px">🎙 <span id="lblA"></span></button><button class="btn pri" id="spkB" style="flex:1;padding:16px;font-size:16px">🎙 <span id="lblB"></span></button></div><div class="box" id="convLog" style="min-height:120px"></div><div class="row" style="margin-top:-4px"><input id="ctext" dir="auto" aria-label="type in conversation" style="flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--txt);font-size:15px;font-family:inherit"><button class="btn pri" id="csend" data-t="csend">ترجم</button></div><div class="row"><button class="btn" id="csay">🔊 <span data-t="autoSay">نطق تلقائي</span></button><button class="btn" id="ccopy">⧉ <span data-t="copyChat">نسخ الحوار</span></button><button class="btn" id="cshare">↗ <span data-t="shareChat">مشاركة</span></button><button class="btn" id="ctx">⬇ <span data-t="ctxTxt">TXT</span></button><button class="btn" id="csrt">⬇ <span data-t="ctxSrt">SRT</span></button><button class="btn" id="cclear">✕ <span data-t="clearChat">مسح</span></button></div><div class="meta" id="convSt" aria-live="polite"></div></div>
+<p class="title" data-t="saved">المحفوظات</p><div class="box" id="saved"></div>
+<p class="title" data-t="phrasesTitle">عبارات جاهزة</p><input id="psearch" dir="auto" aria-label="search phrases"><div class="box" id="phr"></div>
+<p class="title" data-t="recent">آخر ترجماتك (على موبايلك بس)</p><input id="hsearch" dir="auto" aria-label="search history"><div class="row" id="hfil" style="margin:-2px 0 8px"></div><div class="box" id="hist"></div><div class="row" style="margin-top:-4px"><button class="btn" id="hcopy">⧉ <span data-t="copyAll">نسخ الكل</span></button></div>
+<div class="ft"><div style="display:flex;align-items:center;justify-content:center;gap:4px;direction:ltr"><span><svg width="30" height="30" viewBox="0 0 40 40" aria-label="MM" style="display:inline-block;vertical-align:middle;margin:0 8px"><rect x="1.6" y="1.6" width="36.8" height="36.8" rx="11" fill="none" stroke="#d4af37" stroke-width="2"/><path d="M9 27.5V13l6 8.2 6-8.2v14.5" fill="none" stroke="#d4af37" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M23 27.5V15.5l4.4 6 4.4-6v12" fill="none" stroke="#d4af37" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity=".8"/></svg></span><span style="letter-spacing:.6px;font-weight:700">ENG/ MOHAMED MAGED · OWNER</span></div><div id="ver"></div><a href="owner.html" id="ownLnk">عن المالك</a><div style="margin-top:2px"><a href="https://zeko-apps.onrender.com/apps/" style="display:inline-block;padding:4px 8px">كل برامج محمد ماجد</a></div><div>© Zeko Translator · All rights reserved · جميع الحقوق محفوظة</div><div id="priv" style="max-width:520px;margin:6px auto 0;direction:rtl;line-height:1.6">النص بيتبعت لخدمات ترجمة مجانية (Google وMyMemory) عشان يترجم، والصوت بيتعالج بخدمة التعرف على الصوت اللي في المتصفح. مفيش حساب ولا تخزين على سيرفر.</div></div>
+</div><script src="langs.js"></script><script src="app.js"></script><script src="lic-core.js"></script><script src="lic.js"></script><script src="zeko-ext.js"></script><script>(function(){function set(v){var o=document.getElementById("apkVer");if(o&&/^\d+\.\d+\.\d+$/.test(v))o.textContent=v}function sync(){fetch("download/apk-version.txt",{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){set((t||"").trim())}).catch(function(){})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",sync);else sync()})();</script></body></html>

@@ -1,0 +1,57 @@
+// عبارات السفر — 6 أقسام
+window.PHRASES=[
+{c:"المطار",ic:"✈️",items:[
+["Dov'è il check-in?","فين تسجيل الوصول؟"],
+["Ho un bagaglio da imbarcare.","عندي شنطة تتشحن."],
+["Il mio volo è in ritardo?","رحلتي متأخرة؟"],
+["A che ora parte il volo?","الرحلة بتقوم الساعة كام؟"],
+["Dov'è il gate numero 12?","فين بوابة 12؟"],
+["Ho perso la valigia.","ضيّعت الشنطة."],
+["Posso portare questo come bagaglio a mano?","أقدر آخد ده كشنطة يد؟"],
+["Dov'è il controllo passaporti?","فين تفتيش الجوازات؟"]]},
+{c:"الفندق",ic:"🏨",items:[
+["Ho una prenotazione a nome…","عندي حجز باسم…"],
+["Vorrei una camera doppia.","عايز غرفة مزدوجة."],
+["A che ora è la colazione?","الفطار الساعة كام؟"],
+["La colazione è inclusa?","الفطار شامل؟"],
+["La camera non è pulita.","الغرفة مش نضيفة."],
+["Posso lasciare i bagagli?","أقدر أسيب الشنط؟"],
+["Vorrei fare il check-out.","عايز أعمل تسجيل خروج."],
+["Qual è la password del wi-fi?","باسورد الواي فاي إيه؟"]]},
+{c:"المطعم",ic:"🍝",items:[
+["Un tavolo per due, per favore.","طرابيزة لاتنين لو سمحت."],
+["Il menù, per favore.","المنيو لو سمحت."],
+["Cosa mi consiglia?","تنصحني بإيه؟"],
+["Sono vegetariano.","أنا نباتي."],
+["Ho un'allergia alle noci.","عندي حساسية من المكسرات."],
+["Senza piccante, per favore.","بدون حار لو سمحت."],
+["Il conto, per favore.","الحساب لو سمحت."],
+["Era tutto buonissimo.","كله كان حلو جداً."]]},
+{c:"المواصلات",ic:"🚆",items:[
+["Un biglietto per Roma, per favore.","تذكرة لروما لو سمحت."],
+["Andata e ritorno.","ذهاب وعودة."],
+["A che ora parte il prossimo treno?","القطر الجاي بيقوم الساعة كام؟"],
+["Devo cambiare?","لازم أغيّر؟"],
+["Da quale binario parte?","بيقوم من رصيف كام؟"],
+["Quanto tempo ci vuole?","بياخد وقت قد إيه؟"],
+["Può chiamarmi un taxi?","تقدر تناديلي تاكسي؟"],
+["Mi porti a questo indirizzo.","خدني للعنوان ده."]]},
+{c:"الطوارئ",ic:"🚑",items:[
+["Aiuto!","الحقوني!"],
+["Chiamate un'ambulanza!","اتصلوا بالإسعاف!"],
+["Ho bisogno di un medico.","محتاج دكتور."],
+["Dov'è la farmacia più vicina?","فين أقرب صيدلية؟"],
+["Mi sono perso.","أنا تايه."],
+["Ho perso il passaporto.","ضيّعت الباسبور."],
+["Dov'è la polizia?","فين الشرطة؟"],
+["Non mi sento bene.","حاسس إني تعبان."]]},
+{c:"التسوّق",ic:"🛍️",items:[
+["Quanto costa questo?","ده بكام؟"],
+["È troppo caro.","ده غالي أوي."],
+["Avete una taglia più grande?","عندكم مقاس أكبر؟"],
+["Posso provarlo?","أقدر أقيسه؟"],
+["Accettate carte?","بتقبلوا كارت؟"],
+["Vorrei solo guardare, grazie.","بتفرّج بس، شكراً."],
+["Me lo può incartare?","تقدر تغلّفهولي؟"],
+["C'è uno sconto?","فيه خصم؟"]]}
+];

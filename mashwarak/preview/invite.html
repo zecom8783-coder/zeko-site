@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<link rel="canonical" href="https://zeko-apps.onrender.com/mashwarak/preview/invite.html">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مشوارك — اعزم صاحبك · Mashwarak invite</title>
+<meta name="description" content="دعوة لمشوارك: تطبيق مشاوير مصري — تعرف الأجرة قبل ما تأكد وتتابع السائق على الخريطة. تصميم وتطوير محمد ماجد.">
+<meta name="theme-color" content="#0a1020">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mashwarak">
+<meta property="og:title" content="مشوارك Mashwarak — مشاويرك في مصر">
+<meta property="og:description" content="تطبيق مشاوير مصري: شوف الأجرة قبل ما تأكد، وتابع السائق على الخريطة. تصميم وتطوير محمد ماجد.">
+<meta property="og:url" content="https://zeko-apps.onrender.com/mashwarak/">
+<meta property="og:image" content="https://zeko-apps.onrender.com/mashwarak/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مشوارك Mashwarak — مشاويرك في مصر">
+<meta name="twitter:description" content="شوف الأجرة قبل ما تأكد، وتابع السائق على الخريطة. تصميم وتطوير محمد ماجد.">
+<meta name="twitter:image" content="https://zeko-apps.onrender.com/mashwarak/og-image.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <div class="inv-wrap">
+    <header class="bar">
+      <div class="mm">MM</div>
+      <div class="grow"><h1>مشوارك</h1><p class="sub">Mashwarak</p></div>
+    </header>
+
+    <div class="card inv-hero">
+      <div class="inv-badge">MM</div>
+      <h2 id="invTitle">مشوارك — مشاويرك في مصر</h2>
+      <p id="invSub">تعرف الأجرة قبل ما تأكد، وتتابع السائق على الخريطة خطوة بخطوة.</p>
+    </div>
+
+    <div class="card">
+      <div class="mc-h"><b>الرسالة</b><small>جاهزة — ابعتها زي ما هي</small></div>
+      <div class="inv-msg" id="invMsg"></div>
+      <div class="btn-row" style="margin-top:10px">
+        <a class="btn" id="waBtn" href="#" target="_blank" rel="noopener">ابعت على واتساب</a>
+        <button class="btn ghost" id="copyBtn" type="button">انسخ الرسالة</button>
+      </div>
+      <button class="btn ghost" id="shareBtn" type="button" style="margin-top:8px">شارك التطبيق</button>
+      <a class="btn ghost" href="./index.html" style="margin-top:8px;display:block;text-align:center;text-decoration:none;padding:13px">افتح التطبيق</a>
+    </div>
+
+    <div class="card">
+      <div class="mc-h"><b>English</b><small>for non-Arabic speakers</small></div>
+      <div class="inv-msg" id="invMsgEn" dir="ltr"></div>
+      <button class="btn ghost" id="copyBtnEn" type="button" style="margin-top:8px">Copy English message</button>
+    </div>
+
+    <p class="foot">محمد ماجد، مالك ومطوّر<br><span dir="ltr">ENG/ MOHAMED MAGED &middot; OWNER &amp; DEVELOPER</span></p>
+    <p class="foot">الخرائط © مساهمو OpenStreetMap</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var q = new URLSearchParams(location.search);
+  var ref = (q.get('ref') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 16) || 'MASHWARAK';
+  var name = (q.get('name') || '').trim().slice(0, 40);
+  var nameEn = (q.get('name_en') || '').trim().slice(0, 40);
+  var appUrl = location.origin + location.pathname.replace(/invite\.html$/, '');
+  var who = name && name !== 'راكب مشوارك' ? name : '';
+  if (!nameEn && who && !/[\u0600-\u06FF]/.test(who)) nameEn = who;
+  var whoEn = nameEn || '';
+
+  var title = document.getElementById('invTitle');
+  var sub = document.getElementById('invSub');
+  if (who) {
+    title.textContent = who + ' عزمك على مشوارك';
+    sub.textContent = 'تطبيق مشاوير مصري: تعرف الأجرة قبل ما تأكد، وتتابع السائق على الخريطة.';
+  }
+
+  var arMsg =
+    (who ? who + ' عزمك على «مشوارك» — ' : 'جرّب «مشوارك» — ') +
+    'تطبيق مشاوير مصري تعرف فيه الأجرة قبل ما تأكد وتتابع السائق على الخريطة.\n' +
+    appUrl + '\n' +
+    'كود الدعوة: ' + ref;
+
+  var enMsg =
+    (whoEn ? whoEn + ' invited you to Mashwarak — ' : 'You are invited to Mashwarak — ') +
+    'an Egyptian ride app: see the fare before you confirm and follow the driver on the map.\n' +
+    appUrl + '\n' +
+    'Invite code: ' + ref;
+
+  var msgEl = document.getElementById('invMsg');
+  var msgEn = document.getElementById('invMsgEn');
+  var codeEl = document.createElement('span');
+  codeEl.className = 'inv-code';
+  codeEl.textContent = ref;
+
+  msgEl.textContent = arMsg.replace(ref, '');
+  msgEl.appendChild(codeEl);
+  msgEn.textContent = enMsg;
+
+  document.getElementById('waBtn').href = 'https://wa.me/?text=' + encodeURIComponent(arMsg);
+
+  function copy(text, btn) {
+    var done = function () { var t = btn.textContent; btn.textContent = 'تم النسخ ✓'; setTimeout(function () { btn.textContent = t; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(text, done); });
+    } else { fallback(text, done); }
+  }
+  function fallback(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    ta.remove();
+  }
+  document.getElementById('copyBtn').addEventListener('click', function () { copy(arMsg, this); });
+  document.getElementById('copyBtnEn').addEventListener('click', function () { copy(enMsg, this); });
+
+  var shareBtn = document.getElementById('shareBtn');
+  if (navigator.share) {
+    shareBtn.addEventListener('click', function () {
+      navigator.share({ title: 'مشوارك — Mashwarak', text: arMsg, url: appUrl }).catch(function () {});
+    });
+  } else {
+    shareBtn.textContent = 'انسخ الرسالة وابعتها';
+    shareBtn.addEventListener('click', function () { copy(arMsg, shareBtn); });
+  }
+})();
+</script>
+</body>
+</html>
