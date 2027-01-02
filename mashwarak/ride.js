@@ -279,6 +279,7 @@
         '<div class="ac-head"><span class="ac-dot"></span>السائق وصل ومستنيك</div>' +
         (ride.code ? '<div class="ac-code"><small>كود المشوار — قوله للسائق قبل ما يبدأ</small><b dir="ltr">' + esc(ride.code) + '</b></div>' : '') +
         '<div class="ac-car">' + esc(d.car || 'عربية السائق') + (d.plate ? ' · لوحة ' + esc(d.plate) : '') + '</div>' +
+        (ride.arrivedLocalAt ? '<div class="ac-wait" id="acWait">' + esc(M.i18n.t('مستني من {t}').replace('{t}', M.clock(ride.arrivedLocalAt))) + '</div>' : '') +
       '</div>' : '';
     return html + arrivedCard + codeChip +
       '<div class="driver-card">' +
@@ -298,6 +299,7 @@
         '<div class="live-box"><small>الأجرة</small><b>' + money(M.fareFinal(ride.fare)) + ' ' + esc(M.CURRENCY) + '</b></div>' +
       '</div>' +
       '<div class="icon-actions">' +
+        '<button class="ia" id="chatBtn">' + chatIcon() + 'محادثة' + (unreadBadge(ride) ? ' <b class="chatbadge">' + unreadBadge(ride) + '</b>' : '') + '</button>' +
         '<button class="ia" id="shareBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4"/></svg>شارك الرحلة</button>' +
         '<button class="ia danger" id="sosBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l9 16H3z"/><path d="M12 9.5v4M12 16.4v.6"/></svg>طوارئ</button>' +
       '</div>' +
@@ -319,6 +321,13 @@
       (M.fareExtras(ride.fare).length ? '<div style="color:#ffd166"><span>مصاريف إضافية</span><b>' + money(M.extrasTotal(ride.fare)) + ' ' + esc(M.CURRENCY) + '</b></div>' : '') + '</div></div>' +
       '<button class="linkbtn" id="reportBtn" style="margin-top:10px">بلّغ عن مشكلة</button>' +
       '<button class="btn danger" id="cancelBtn" style="margin-top:10px">إلغاء المشوار</button>';
+  }
+
+  function chatIcon() {
+    return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-8 8H8l-4 3v-4.6A8 8 0 1121 12z"/></svg>';
+  }
+  function unreadBadge(ride) {
+    try { return (ride && ride.remoteId && M.chat) ? M.chat.unread(ride.remoteId) : 0; } catch (e) { return 0; }
   }
 
   function etaText(ride) {
@@ -624,6 +633,9 @@
     if (s.ride && s.ride.status === 'canceled') { s.ride = null; M.save(true); }
     var ride = s.ride, draft = s.draft;
     if (ride) rememberFinished(ride);
+    if (ride && ride.remoteId && M.chat) M.chat.watch(ride, 'rider');
+    /* أول ما الراكب يشوف إن السائق وصل، بنسجّل الوقت عشان عدّاد الانتظار */
+    if (ride && ride.status === 'arrived' && !ride.arrivedLocalAt) { ride.arrivedLocalAt = Date.now(); M.save(); }
     if (ride && ride.remoteId && M.remote && M.remote.enabled() && !window.__msUnwatch) {
       window.__msUnwatch = M.remote.watchRide(ride.remoteId, function (row) {
         var s0 = M.state();
@@ -792,6 +804,7 @@
       }
       if (e.target.closest('#dismissStopNotice')) { var sd = M.state().ride; if (sd) { sd.stopNotice = null; M.save(true); M.render(true); } return; }
       if (e.target.closest('#reportBtn')) { M.openReport('rider', M.state().ride); return; }
+      if (e.target.closest('#chatBtn')) { var rc0 = M.state().ride; if (rc0 && M.chat) M.chat.open(rc0, 'rider'); return; }
       if (e.target.closest('#shareBtn')) { shareRide(); return; }
       if (e.target.closest('#sosBtn')) { openSOS(); return; }
       if (e.target.closest('#locBtn')) { pickMyLocation(); return; }

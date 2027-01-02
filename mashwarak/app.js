@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.10.0';
+  var VERSION = '2.11.0';
   var DEMO_LOCK = !!(window.MSW_CONFIG && window.MSW_CONFIG.DEMO_LOCK);
 
   /* ---------- ثوابت الأجرة (عدّلها من هنا أو من شاشة «إعدادات الأجرة») ---------- */
@@ -699,6 +699,7 @@
 
   /* ---------- عدادات الاستخدام + تنظيف دوري ---------- */
   var WHATS_NEW = [
+    { v: '2.11.0', ar: 'محادثة بين الراكب والسائق جوه المشوار (رسايل سريعة أو كتابة)، عدّاد انتظار لما السائق يوصل، والسيرفر رجع شغّال بعد ما كان واقف', en: 'A rider-driver chat inside the trip (quick replies or typing), a waiting clock when the driver arrives, and the server is back up after it had stopped' },
     { v: '2.10.0', ar: 'توثيق السائق (بطاقة + فيش جنائي) بمراجعة وبوابة قبل الشغل، صدق الأجرة، توفّر السائقين، فاتورة كصورة بكود تحقق، ملخص الشهر، لوحة شركة، ومسح بيانات الجهاز — كلها نموذج على الجهاز', en: 'Driver verification (ID + criminal record) with review and a gate before going online, honest fares, driver availability, an invoice image with a verification code, a month summary, a company panel, and device data deletion — all a demo on the device' },
     { v: '2.9.134', ar: 'لما السائق يضيف كوبري أو انتظار، شاشة الراكب بتتحدث فورًا وبتقول له الرقم الجديد', en: "When the driver adds a toll or waiting charge, the rider's screen updates at once and says the new amount" },
     { v: '2.9.133', ar: 'الإيصال بالإنجليزي بقى يترجم اسم السائق والعربية التجريبية', en: 'The English receipt now translates the demo driver name and car' },

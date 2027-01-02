@@ -10,6 +10,6 @@ window.MSW_CONFIG = {
   SUPPORT_DISPLAY_LOCAL: '011 1012 3046',
   SUPPORT_NAME: 'محمد ماجد',
   SUPPORT_EMAIL: 'zekom4167@gmail.com',
-  SUPABASE_URL: 'https://jngbvbvdeldvrezjdkht.supabase.co',
-  SUPABASE_ANON_KEY: 'sb_publishable_DGd0ohi0d71uzkWD3ACKvQ_LZSAK6YY'
+  SUPABASE_URL: 'https://wnjsirsmtidafymgxfbd.supabase.co',
+  SUPABASE_ANON_KEY: 'sb_publishable_hm_9pKmNb8EgmF-RaeD2yw_TLgRcx3X'
 };

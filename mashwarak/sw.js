@@ -5,12 +5,12 @@
    ========================================================== */
 'use strict';
 
-var VERSION = '2.10.0';
+var VERSION = '2.11.0';
 var CACHE = 'mashwarak-' + VERSION;
 var ASSETS = [
   './', './index.html', './styles.css', './manifest.webmanifest', './icon-192.png', './icon-512.png', './maskable-icon-512.png', './favicon-32.png', './apple-touch-icon-180.png',
   './config.js', './app.js', './sync.js', './home.js', './ride.js',
-  './drive.js', './extra.js', './track.js', './ops.js', './verify.js', './more.js', './fleet.js', './i18n.js', './receipt.html', './track.html'
+  './drive.js', './extra.js', './track.js', './ops.js', './verify.js', './more.js', './fleet.js', './chat.js', './i18n.js', './receipt.html', './track.html'
 ];
 
 self.addEventListener('install', function (e) {

@@ -263,6 +263,11 @@
         (ride.stopAddFailed
           ? '<div class="nav-card" style="border-color:#7a3a3a"><div class="nav-ic">!</div><div class="grow"><b>المحطة ما اتضافتش على السيرفر</b><small>الراكب مش شايفها لسه</small></div><button class="btn sm" id="addStopRetry" style="width:auto;padding:8px 12px">أعد المحاولة</button></div>'
           : '') +
+        (ride.status === 'arrived' && ride.arrivedLocalAt
+          ? '<div class="nav-card" style="border-color:#3a5a7a"><div class="nav-ic">⏱</div><div class="grow"><b>' + esc(M.i18n.t('مستني الراكب من {t}').replace('{t}', M.clock(ride.arrivedLocalAt))) + '</b><small>' + esc(M.i18n.t('الانتظار مش محسوب على الأجرة في النسخة التجريبية')) + '</small></div></div>'
+          : '') +
+        '<button class="linkbtn" id="chatBtn" style="margin-top:8px">محادثة مع الراكب' +
+          (chatBadge(ride) ? ' · <b class="chatbadge">' + chatBadge(ride) + '</b>' : '') + '</button>' +
         '<button class="linkbtn" id="reportBtn" style="margin-top:8px">بلّغ عن مشكلة</button>' +
         (ride.status === 'started' ? '<button class="linkbtn" id="extrasBtn" style="margin-top:8px">مصاريف إضافية (كوبري/انتظار)</button>' : '') +
         btn +
@@ -332,6 +337,10 @@
   }
 
   /* ---------- مصاريف إضافية من السائق: كوبري/انتظار ---------- */
+  function chatBadge(ride) {
+    try { return (ride && ride.remoteId && M.chat) ? M.chat.unread(ride.remoteId) : 0; } catch (e) { return 0; }
+  }
+
   function openExtrasSheet(ride) {
     if (!ride || ride.status !== 'started') return;
     var cur = {};
@@ -701,6 +710,8 @@
       }
     }
     var ride = s.ride;
+    if (ride && ride.remoteId && M.chat) M.chat.watch(ride, 'driver');
+    if (ride && ride.status === 'arrived' && !ride.arrivedLocalAt) { ride.arrivedLocalAt = Date.now(); M.save(); }
     var remoteReq = null;
     var shown = (s.openRides || []).filter(function (r) { return acceptsClass(s, r); });
     if (!ride && M.remote && M.remote.enabled() && shown.length) {
@@ -863,6 +874,7 @@
         M.save(); M.render(true);
         return;
       }
+      if (e.target.closest('#chatBtn')) { var rd0 = M.state().ride; if (rd0 && M.chat) M.chat.open(rd0, 'driver'); return; }
       if (e.target.closest('#reportBtn')) { M.openReport('driver', M.state().ride); return; }
       if (e.target.closest('#acceptBtn')) {
         if (M.verify) {

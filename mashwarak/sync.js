@@ -540,6 +540,54 @@
     });
   }
 
+
+  /* ---------- محادثة المشوار: رسايل بتتحفظ على السيرفر ---------- */
+  function sendMessage(remoteId, side, body) {
+    if (!enabled || !remoteId) return Promise.resolve(null);
+    var txt = String(body == null ? '' : body).replace(/\s+/g, ' ').trim().slice(0, 300);
+    if (!txt) return Promise.resolve(null);
+    return client.from('ride_messages')
+      .insert({ ride_id: remoteId, side: side === 'driver' ? 'driver' : 'rider', body: txt })
+      .select().single()
+      .then(function (res) {
+        if (res.error) { console.warn('send message', res.error.message); return null; }
+        return res.data;
+      });
+  }
+
+  function listMessages(remoteId) {
+    if (!enabled || !remoteId) return Promise.resolve([]);
+    return client.from('ride_messages').select('id,side,body,at').eq('ride_id', remoteId)
+      .order('at', { ascending: true }).limit(200)
+      .then(function (res) { return (res.error || !res.data) ? [] : res.data; });
+  }
+
+  /* قناة لحظية + سحب احتياطي كل 5 ثواني — الرسالة ما تضيعش لو القناة قطعت */
+  function watchMessages(remoteId, onRow) {
+    if (!enabled || !remoteId) return function () {};
+    var stop = function () {};
+    ready.then(function (ok) { if (ok) stop = watchMessagesNow(remoteId, onRow); });
+    return function () { try { stop(); } catch (e) {} };
+  }
+
+  function watchMessagesNow(remoteId, onRow) {
+    var ch = client.channel('msgs-' + remoteId + '-' + Math.random().toString(36).slice(2, 8))
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'ride_messages', filter: 'ride_id=eq.' + remoteId },
+        function (payload) { if (payload && payload.new) onRow(payload.new); })
+      .subscribe();
+    var stopped = false;
+    function pull() {
+      client.from('ride_messages').select('id,side,body,at').eq('ride_id', remoteId)
+        .order('at', { ascending: true }).limit(200).then(function (res) {
+          if (stopped || res.error || !res.data) return;
+          res.data.forEach(onRow);
+        });
+    }
+    pull();
+    var timer = setInterval(pull, 5000);
+    return function () { stopped = true; clearInterval(timer); try { client.removeChannel(ch); } catch (e) {} };
+  }
+
   M.remote = {
     enabled: function () { return enabled; },
     session: function () { return enabled ? session : 'off'; },
@@ -576,6 +624,9 @@
     verifyDriverForRide: verifyDriverForRide,
     opsSnapshot: opsSnapshot,
     finishRide: finishRide,
+    sendMessage: sendMessage,
+    listMessages: listMessages,
+    watchMessages: watchMessages,
     probe: probe,
     healthState: healthState
   };
@@ -607,7 +658,10 @@
     riderStats: gate(riderStats, null),
     riderStatsForRide: gate(riderStatsForRide, null),
     opsSnapshot: gate(opsSnapshot, null),
-    probe: gate(probe, false)
+    probe: gate(probe, false),
+    sendMessage: gate(sendMessage, null),
+    listMessages: gate(listMessages, []),
+    watchMessages: watchMessages
   };
   Object.keys(gated).forEach(function (k) { M.remote[k] = gated[k]; });
   M.remote.ready = function () { return ready; };
