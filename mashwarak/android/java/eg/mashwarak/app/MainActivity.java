@@ -14,6 +14,7 @@ import android.view.View;
 import android.webkit.CookieManager;
 import android.webkit.GeolocationPermissions;
 import android.webkit.PermissionRequest;
+import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -21,13 +22,15 @@ import android.webkit.WebViewClient;
 
 public class MainActivity extends Activity {
 
-  private static final String START_URL = "https://zekom4167-hue.github.io/mashwarak/";
-  private static final String HOST_PREFIX = "https://zekom4167-hue.github.io/mashwarak";
+  private static final String START_URL = "https://zeko-apps.onrender.com/mashwarak/";
+  private static final String HOST_PREFIX = "https://zeko-apps.onrender.com/mashwarak";
   private static final int REQ_LOCATION = 42;
+  private static final int REQ_FILE = 43;
 
   private WebView web;
   private GeolocationPermissions.Callback geoCallback;
   private String geoOrigin;
+  private ValueCallback<Uri[]> fileCallback;
 
   @SuppressLint("SetJavaScriptEnabled")
   @Override
@@ -50,7 +53,7 @@ public class MainActivity extends Activity {
     s.setBuiltInZoomControls(false);
     s.setMediaPlaybackRequiresUserGesture(false);
     s.setCacheMode(WebSettings.LOAD_DEFAULT);
-    s.setUserAgentString(s.getUserAgentString() + " MashwarakApp/2.9.134");
+    s.setUserAgentString(s.getUserAgentString() + " MashwarakApp/2.11.0");
 
     CookieManager.getInstance().setAcceptCookie(true);
     if (Build.VERSION.SDK_INT >= 21) CookieManager.getInstance().setAcceptThirdPartyCookies(web, true);
@@ -84,6 +87,22 @@ public class MainActivity extends Activity {
           geoCallback = cb;
           geoOrigin = origin;
           askLocation();
+        }
+      }
+
+      @Override
+      public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> cb, FileChooserParams params) {
+        if (fileCallback != null) { fileCallback.onReceiveValue(null); }
+        fileCallback = cb;
+        try {
+          Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+          i.addCategory(Intent.CATEGORY_OPENABLE);
+          i.setType("*/*");
+          startActivityForResult(Intent.createChooser(i, "اختار ملف"), REQ_FILE);
+          return true;
+        } catch (Exception e) {
+          fileCallback = null;
+          return false;
         }
       }
 
@@ -126,6 +145,22 @@ public class MainActivity extends Activity {
       geoCallback = null;
       geoOrigin = null;
     }
+  }
+
+  @Override
+  protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+    if (requestCode == REQ_FILE) {
+      Uri[] out = null;
+      if (resultCode == RESULT_OK && data != null && data.getData() != null) {
+        out = new Uri[] { data.getData() };
+      }
+      if (fileCallback != null) {
+        fileCallback.onReceiveValue(out);
+        fileCallback = null;
+      }
+      return;
+    }
+    super.onActivityResult(requestCode, resultCode, data);
   }
 
   @Override
